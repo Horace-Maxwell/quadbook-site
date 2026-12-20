@@ -1,0 +1,41 @@
+{
+	"skipLink": "Skip to content",
+	"nav": {
+		"features": "Features",
+		"screenshots": "iPhone",
+		"devices": "iPad & Mac",
+		"faq": "Questions"
+	},
+	"footer": {
+		"logoAlt": "{name} app icon",
+		"product": "Product",
+		"legal": "Help",
+		"follow": "Follow us",
+		"privacy": "Privacy Policy",
+		"support": "Support",
+		"contact": "Contact",
+		"rights": "© {year} {publisher}. All rights reserved.",
+		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is built on app-landing by Bohdan (MIT License).",
+		"trademarks": "Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple."
+	},
+	"breadcrumbs": {
+		"label": "Breadcrumb",
+		"home": "Home"
+	},
+	"theme": {
+		"toLight": "Switch to light theme",
+		"toDark": "Switch to dark theme"
+	},
+	"backToTop": "Back to top",
+	"notFound": {
+		"code": "404",
+		"title": "Page not found",
+		"body": "This page doesn't exist or the link is broken.",
+		"back": "Back to home"
+	},
+	"error": {
+		"title": "Something went wrong",
+		"body": "The page failed to load.",
+		"retry": "Try again"
+	}
+}

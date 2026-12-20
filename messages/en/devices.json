@@ -1,0 +1,23 @@
+{
+	"title": "On a bigger screen",
+	"items": [
+		{
+			"src": "/assets/wide/mac-01-spread.jpg",
+			"caption": "Mac: the handout and your notes side by side",
+			"wide": true
+		},
+		{
+			"src": "/assets/wide/ipad-13-01-worked.jpg",
+			"caption": "iPad: handwritten working on ruled paper"
+		},
+		{
+			"src": "/assets/wide/ipad-13-06-sheet.jpg",
+			"caption": "iPad: a review sheet made from your notes"
+		},
+		{
+			"src": "/assets/wide/mac-03-graph.jpg",
+			"caption": "Mac: a graph you can test, inside the lesson",
+			"wide": true
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"iconAlt": "{name} app icon",
+	"screenshotAlt": "{name} on iPhone: a practice question built from lecture notes",
+	"rating": "{score} · {count} ratings",
+	"age": "Age {age}",
+	"eyebrow": "Free for iPhone, iPad and Mac",
+	"title": "Notes, handouts and review in one notebook.",
+	"soon": "Coming soon to the App Store",
+	"facts": ["Free", "No account", "No ads or tracking", "Works offline"],
+	"spec": {
+		"version": "v{version}",
+		"os": "iOS & iPadOS {os}+ · macOS 26+",
+		"updated": "Updated {date}"
+	}
+}

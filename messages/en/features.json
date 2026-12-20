@@ -1,0 +1,45 @@
+{
+	"title": "Built for the way you study",
+	"items": [
+		{
+			"title": "Write on the page",
+			"description": "Mark up PDFs, write on ruled or squared paper, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad.",
+			"icon": "FiEdit3"
+		},
+		{
+			"title": "Every card leads back to its source",
+			"description": "Turn a passage, a diagram or a model into a review card. Answer first, then reveal the explanation, and open the page it came from with one tap.",
+			"icon": "FiCornerUpLeft"
+		},
+		{
+			"title": "Practice that fits your exams",
+			"description": "Daily practice is spaced for you, can build up to an exam date, and prints as a worksheet with a separate answer page.",
+			"icon": "FiCalendar"
+		},
+		{
+			"title": "Graphs you can test",
+			"description": "Predict how a graph will change, then try new values and compare the two curves without touching your notes. Turn three-dimensional surfaces too.",
+			"icon": "FiActivity"
+		},
+		{
+			"title": "Hear the lecture again",
+			"description": "With everyone’s permission, record while you write, then tap your writing to hear that moment. Transcribe on device where the device and language support it.",
+			"icon": "FiMic"
+		},
+		{
+			"title": "Your files, your folder",
+			"description": "Your library is a folder of ordinary files in a place you choose. Open PDFs, EPUB books, Markdown, pictures and flash-card decks. Export PDF, Markdown or a checked archive any time.",
+			"icon": "FiFolder"
+		},
+		{
+			"title": "Private by design",
+			"description": "No account, no server, no ads and no tracking. Recordings stay on the device that made them. Optional study hints run on the device only.",
+			"icon": "FiShield"
+		},
+		{
+			"title": "At home on every screen",
+			"description": "Reading View reflows notes to fit iPhone. On iPad and Mac, open the handout and your notes side by side.",
+			"icon": "FiMonitor"
+		}
+	]
+}

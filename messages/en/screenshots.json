@@ -1,0 +1,13 @@
+{
+	"title": "In your pocket",
+	"previous": "Previous screenshots",
+	"next": "Next screenshots",
+	"open": "Open screenshot {n}",
+	"alt": "Quadbook on iPhone, screenshot {n}",
+	"lightbox": {
+		"close": "Close",
+		"previous": "Previous image",
+		"next": "Next image",
+		"goTo": "Go to image {n}"
+	}
+}

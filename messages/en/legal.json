@@ -1,0 +1,14 @@
+{
+	"onThisPage": "On this page",
+	"lastUpdated": "Last updated {date}",
+	"privacy": {
+		"title": "Privacy Policy",
+		"updated": "2026-12-12",
+		"description": "What {site} keeps on your devices, and what it never collects."
+	},
+	"support": {
+		"title": "Support",
+		"updated": "2026-12-12",
+		"description": "How to use {site}, move your work safely and get help."
+	}
+}

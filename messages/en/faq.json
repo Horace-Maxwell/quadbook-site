@@ -1,0 +1,37 @@
+{
+	"title": "Questions",
+	"items": [
+		{
+			"question": "Is Quadbook free?",
+			"answer": "Yes. Quadbook is free on the App Store, with no subscription, no ads and no in-app purchases."
+		},
+		{
+			"question": "Do I need an account?",
+			"answer": "No. Open the app and start writing. There is no sign-in and no server."
+		},
+		{
+			"question": "Which devices does it run on?",
+			"answer": "iPhone and iPad with iOS {ios} or iPadOS {ios} or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad."
+		},
+		{
+			"question": "Can I bring my notes from another app?",
+			"answer": "Yes. Quadbook opens PDFs, EPUB books, Markdown, pictures and flash-card decks, and a guide in the app shows how to move notes over from other note-taking apps."
+		},
+		{
+			"question": "Can I use one library on several devices?",
+			"answer": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them."
+		},
+		{
+			"question": "Can I take everything with me?",
+			"answer": "Any time. Export notes as PDF or Markdown, or save a checked archive of the whole library."
+		},
+		{
+			"question": "Does Quadbook use AI?",
+			"answer": "Only optional study hints, which use Apple’s on-device language model on supported devices, so nothing leaves your device. Quadbook does not write your answers for you."
+		},
+		{
+			"question": "How do I get help?",
+			"answer": "Read the Support page, or email {email}. Tell us your device, system version and app version, and the steps that led to the problem."
+		}
+	]
+}
