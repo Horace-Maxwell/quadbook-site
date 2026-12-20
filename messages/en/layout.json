@@ -1,6 +1,8 @@
 {
 	"skipLink": "Skip to content",
 	"nav": {
+		"how": "How it works",
+		"try": "Try it",
 		"features": "Features",
 		"screenshots": "iPhone",
 		"devices": "iPad & Mac",
@@ -16,7 +18,8 @@
 		"contact": "Contact",
 		"rights": "© {year} {publisher}. All rights reserved.",
 		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is built on app-landing by Bohdan (MIT License).",
-		"trademarks": "Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple."
+		"trademarks": "Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.",
+		"madeBy": "Designed and built by {publisher}."
 	},
 	"breadcrumbs": {
 		"label": "Breadcrumb",
@@ -37,5 +40,6 @@
 		"title": "Something went wrong",
 		"body": "The page failed to load.",
 		"retry": "Try again"
-	}
+	},
+	"menu": "Sections"
 }

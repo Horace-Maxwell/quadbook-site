@@ -6,5 +6,7 @@ export {
 	getDeviceShots,
 	getFaqEntries,
 	getFeatures,
+	getSteps,
+	type Step,
 } from "./lists";
 export { fillPlaceholders } from "./placeholders";

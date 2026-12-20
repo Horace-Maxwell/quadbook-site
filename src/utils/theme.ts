@@ -40,5 +40,5 @@ export const THEME_SCRIPT = `(function(){
   var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
   var r=document.documentElement;
   r.classList.remove('light','dark');
-  r.classList.add(d?'dark':'light');
+  r.classList.add(d?'dark':'light','js');
 })();`;

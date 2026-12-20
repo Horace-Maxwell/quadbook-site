@@ -182,3 +182,110 @@ html.dark  { color-scheme: dark; }
 	.prose h1 { font-size: 2rem; margin-bottom: 1.5rem; }
 	.prose h2 { font-size: 1.375rem; margin-top: 2.5rem; }
 }
+
+/* ——— Product page ——— */
+
+:root {
+	--shadow-float: 0 1px 2px rgb(15 25 40 / 0.06), 0 12px 32px -8px rgb(15 25 40 / 0.18), 0 40px 80px -24px rgb(15 25 40 / 0.22);
+	--shadow-soft: 0 1px 2px rgb(15 25 40 / 0.05), 0 8px 24px -12px rgb(15 25 40 / 0.14);
+	--bezel: #10151c;
+	--band: #1d3147;
+	--band-ink: #eef3fa;
+	--band-ink-2: #b9c6d8;
+	--trial: #2a56c6;
+	--original: #c8483a;
+}
+
+.dark {
+	--shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.5), 0 40px 80px -24px rgb(0 0 0 / 0.6);
+	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+	--bezel: #05070a;
+	--band: #18273a;
+	--trial: #8fb0ff;
+	--original: #f08a7c;
+}
+
+.shadow-float { box-shadow: var(--shadow-float); }
+.shadow-soft { box-shadow: var(--shadow-soft); }
+
+/* Device frames: the screenshots already carry their own status bars and window chrome. */
+.frame-mac {
+	background: var(--bezel);
+	border-radius: 1.1rem 1.1rem 0.35rem 0.35rem;
+	padding: 1.6% 1.6% 2.4%;
+	box-shadow: var(--shadow-float);
+}
+.frame-mac img { border-radius: 0.45rem; display: block; width: 100%; }
+.frame-mac-base {
+	height: clamp(6px, 1.1vw, 14px);
+	margin: 0 -6%;
+	background: linear-gradient(#c9ced6, #9aa1ab);
+	border-radius: 0 0 1.2rem 1.2rem;
+}
+.dark .frame-mac-base { background: linear-gradient(#5b626c, #3a4049); }
+.frame-pad {
+	background: var(--bezel);
+	border-radius: clamp(0.9rem, 2.2vw, 1.8rem);
+	padding: 3.2%;
+	box-shadow: var(--shadow-float);
+}
+.frame-pad img { border-radius: clamp(0.4rem, 1vw, 0.8rem); display: block; width: 100%; }
+.frame-phone {
+	background: var(--bezel);
+	border-radius: clamp(1.4rem, 3.4vw, 2.8rem);
+	padding: 4.5%;
+	box-shadow: var(--shadow-float);
+}
+.frame-phone img { border-radius: clamp(1rem, 2.6vw, 2.2rem); display: block; width: 100%; }
+
+/* A hand-drawn underline that draws itself once. */
+.scribble path {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: scribble 0.9s 0.55s var(--ease-out) forwards;
+}
+@keyframes scribble { to { stroke-dashoffset: 0; } }
+
+/* Scroll reveal: only when scripts run, so the page reads fine without them. */
+.js .reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+	transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.scribble path { animation: none; stroke-dashoffset: 0; }
+	.js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.bento-img {
+	-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+	mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+input[type="range"].slider {
+	appearance: none;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--sunken);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	background: var(--surface);
+	border: 2px solid var(--accent);
+	box-shadow: var(--shadow-soft);
+	cursor: pointer;
+}
+input[type="range"].slider::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: var(--surface);
+	border: 2px solid var(--accent);
+	cursor: pointer;
+}

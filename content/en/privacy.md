@@ -38,7 +38,7 @@ You can read this policy offline in Settings → About. If you choose to contact
 
 ## Contact
 
-Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ## 简体中文
 
@@ -84,4 +84,4 @@ Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ### 联系方式
 
-Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)

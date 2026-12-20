@@ -15,7 +15,7 @@ export interface SocialLink {
 export const SITE = {
 	url: resolveSiteUrl(),
 	supportEmail: "maxwelldhx@gmail.com",
-	publisher: "Hongxu Dong",
+	publisher: "Horace Dong",
 	logo: "/icon-256.png",
 	// schema.org applicationCategory, and the manifest's own list of categories.
 	category: "EducationalApplication",

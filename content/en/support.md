@@ -68,7 +68,7 @@ Tell us your device model, system version, app version and the steps that led to
 
 ## Contact
 
-Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ## 简体中文
 
@@ -142,4 +142,4 @@ Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ### 联系方式
 
-Hongxu Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)

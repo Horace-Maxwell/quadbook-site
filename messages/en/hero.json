@@ -6,10 +6,21 @@
 	"eyebrow": "Free for iPhone, iPad and Mac",
 	"title": "Notes, handouts and review in one notebook.",
 	"soon": "Coming soon to the App Store",
-	"facts": ["Free", "No account", "No ads or tracking", "Works offline"],
+	"facts": [
+		"Free",
+		"No account",
+		"No ads or tracking",
+		"Works offline",
+		"English and 简体中文"
+	],
 	"spec": {
 		"version": "v{version}",
 		"os": "iOS & iPadOS {os}+ · macOS 26+",
 		"updated": "Updated {date}"
-	}
+	},
+	"titleLead": "The study notebook that brings you back to",
+	"titleMark": "the page.",
+	"tryIt": "Try it in your browser",
+	"byline": "Made by {publisher}",
+	"composeAlt": "Quadbook on Mac, iPad and iPhone"
 }

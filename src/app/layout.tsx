@@ -5,8 +5,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { messages } from "@/i18n/messages";
 import { COLORS } from "@/lib/brand/colors";
 import { rootMetadata } from "@/lib/seo";
@@ -52,10 +52,8 @@ export default async function RootLayout({
 			<body>
 				<NextIntlClientProvider locale={locale} messages={clientMessages}>
 					<SkipLink />
+					<SiteHeader />
 					<div className="relative mx-auto max-w-[1440px]">
-						<div className="absolute right-5 top-5 z-10 md:right-8 md:top-6">
-							<ThemeToggle />
-						</div>
 						{children}
 						<SiteFooter />
 					</div>

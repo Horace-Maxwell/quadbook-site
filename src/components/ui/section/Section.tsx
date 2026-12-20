@@ -5,26 +5,36 @@ interface SectionProps {
 	stacked?: boolean;
 	/** Controls on the title's right edge; stacked sections only. */
 	action?: React.ReactNode;
+	/** A sentence under the title. */
+	lead?: string;
 	children: React.ReactNode;
 }
 
-const BASE = "scroll-mt-8 border-t border-line py-16 md:py-24";
+const BASE = "scroll-mt-16 border-t border-line py-16 md:py-24";
 
 export function Section({
 	id,
 	title,
 	stacked = false,
 	action,
+	lead,
 	children,
 }: SectionProps) {
 	const headingId = `${id}-title`;
 	const heading = (
-		<h2
-			id={headingId}
-			className="text-3xl font-medium tracking-tight text-ink md:text-4xl xl:text-5xl"
-		>
-			{title}
-		</h2>
+		<>
+			<h2
+				id={headingId}
+				className="text-balance text-3xl font-medium tracking-tight text-ink md:text-4xl xl:text-5xl"
+			>
+				{title}
+			</h2>
+			{lead && (
+				<p className="mt-4 text-pretty text-lg leading-relaxed text-ink-2">
+					{lead}
+				</p>
+			)}
+		</>
 	);
 
 	if (stacked) {

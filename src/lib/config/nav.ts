@@ -1,5 +1,7 @@
 // Hash links start with "/" so they also work from the legal pages.
 export const NAV_LINKS = [
+	{ id: "how", href: "/#how" },
+	{ id: "try", href: "/#try" },
 	{ id: "features", href: "/#features" },
 	{ id: "screenshots", href: "/#screenshots" },
 	{ id: "devices", href: "/#devices" },

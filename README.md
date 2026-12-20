@@ -38,6 +38,6 @@ The website's code is based on [app-landing](https://github.com/bohd4nx/app-land
 used under the MIT License; its licence is kept in [LICENSE](LICENSE).
 
 The name Quadbook and 方格本, the app icon, the screenshots and all text on the site are
-© 2026 Hongxu Dong. All rights reserved. They are not covered by the MIT License.
+© 2026 Horace Dong. All rights reserved. They are not covered by the MIT License.
 
 Apple, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc.

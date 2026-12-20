@@ -9,5 +9,13 @@
 		"previous": "Previous image",
 		"next": "Next image",
 		"goTo": "Go to image {n}"
+	},
+	"lead": "Everything works on iPhone too: read, write, practise and review on the bus.",
+	"captions": {
+		"01-solution": "Handwriting, reflowed for a small screen",
+		"05-result": "Test the model, then say how it went",
+		"03-tangent": "A graph you can try inside the lesson",
+		"02-reading": "Typed notes with real equations",
+		"06-story": "Books and long reading, too"
 	}
 }
