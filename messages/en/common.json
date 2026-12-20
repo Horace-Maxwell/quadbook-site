@@ -2,7 +2,7 @@
 	"ratingStars": "{score} out of {max} stars",
 	"stores": {
 		"appStore": {
-			"eyebrow": "Download on the",
+			"eyebrow": "Free on the",
 			"name": "App Store"
 		},
 		"googlePlay": {

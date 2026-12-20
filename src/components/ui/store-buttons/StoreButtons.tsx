@@ -1,14 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import { FaApple, FaGooglePlay } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 
 interface StoreButtonsProps {
 	storeLinks: { apple: string; google: string };
 	compact?: boolean;
 }
 
+// Plain text buttons: Apple's marketing rules allow only its official badge with the Apple logo, never a homemade one.
 const STORES = [
-	{ key: "appStore", link: "apple", Icon: FaApple, primary: true },
-	{ key: "googlePlay", link: "google", Icon: FaGooglePlay, primary: false },
+	{ key: "appStore", link: "apple", primary: true },
+	{ key: "googlePlay", link: "google", primary: false },
 ] as const;
 
 export async function StoreButtons({
@@ -24,7 +25,7 @@ export async function StoreButtons({
 
 	return (
 		<div className="flex flex-col gap-3 xs:flex-row">
-			{stores.map(({ key, link, Icon, primary }) => (
+			{stores.map(({ key, link, primary }) => (
 				<a
 					key={key}
 					href={storeLinks[link]}
@@ -32,7 +33,6 @@ export async function StoreButtons({
 					rel="noopener noreferrer"
 					className={`flex items-center gap-3 ${size} ${primary ? "btn-accent" : "control"}`}
 				>
-					<Icon className={`h-5 w-5 shrink-0 ${primary ? "" : "text-ink-2"}`} />
 					<span className="text-left">
 						<span
 							className={`block text-[11px] leading-tight ${primary ? "opacity-70" : "text-ink-3"}`}
@@ -43,6 +43,7 @@ export async function StoreButtons({
 							{t(`${key}.name`)}
 						</span>
 					</span>
+					<FiArrowUpRight aria-hidden className="h-4 w-4 shrink-0 opacity-70" />
 				</a>
 			))}
 		</div>

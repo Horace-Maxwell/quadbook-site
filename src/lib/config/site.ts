@@ -21,7 +21,7 @@ export const SITE = {
 	category: "EducationalApplication",
 	manifestCategories: ["education", "productivity"],
 	operatingSystem: "iOS 18, iPadOS 18, macOS 26",
-	// An empty link hides its store button. Fill in the App Store link once the app is live.
+	// An empty link hides its store button. The App Store link is filled in from the store once the app is live.
 	storeLinks: { apple: "", google: "" },
 	appStoreUrl: "https://apps.apple.com/app/id6848420933",
 	currency: "USD",
@@ -46,8 +46,8 @@ export const SITE = {
 };
 
 export const STORE = {
-	/** Replaces the site config with live App Store data at build time. Turn on once the app is live. */
-	fetchRealData: false,
+	/** Looks the app up at build time; the deploy workflow rebuilds every 3 hours, so the link appears soon after release. */
+	fetchRealData: true,
 	/** Numeric App Store ID, without the "id" prefix. */
 	appStoreAppId: 6848420933,
 } as const;

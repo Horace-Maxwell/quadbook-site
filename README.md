@@ -15,9 +15,10 @@ Text lives in `messages/en/*.json`. The privacy and support pages (`content/en/*
 screenshots and the icon are written by `scripts/site.py` in the app's repository, from the same
 text the app shows in Settings › About. Do not edit them here by hand.
 
-Ratings and reviews are never filled in by hand. Once the app is live on the App Store, set
-`storeLinks.apple` to `SITE.appStoreUrl` and `STORE.fetchRealData` to `true` in
-`src/lib/config/site.ts`.
+Ratings are never filled in by hand. Each build looks the app up on the App Store
+(`src/lib/app/store.ts`); the Deploy workflow also runs every 3 hours. While the app is not
+live the page says "Coming soon"; once it is, the App Store button, version and real ratings
+appear by themselves. The button is plain text: Apple's rules allow only its official badge.
 
 ## Build
 
