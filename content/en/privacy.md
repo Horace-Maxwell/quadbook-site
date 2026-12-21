@@ -38,7 +38,7 @@ You can read this policy offline in Settings → About. If you choose to contact
 
 ## Contact
 
-Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ## 简体中文
 
@@ -84,4 +84,4 @@ Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ### 联系方式
 
-Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)

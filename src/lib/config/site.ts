@@ -1,7 +1,6 @@
 // A static build has no request to read the origin from: it comes from SITE_URL.
 function resolveSiteUrl() {
-	const url =
-		process.env.SITE_URL || "https://quadbook.app";
+	const url = process.env.SITE_URL || "https://quadbook.app";
 	return url.replace(/\/+$/, "");
 }
 
@@ -14,7 +13,7 @@ export interface SocialLink {
 // Facts about the app. Everything people read lives in `messages/<locale>/`.
 export const SITE = {
 	url: resolveSiteUrl(),
-	supportEmail: "maxwelldhx@gmail.com",
+	supportEmail: "support@quadbook.app",
 	publisher: "Horace Dong",
 	logo: "/icon-256.png",
 	// schema.org applicationCategory, and the manifest's own list of categories.

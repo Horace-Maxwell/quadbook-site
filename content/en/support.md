@@ -1,6 +1,6 @@
 Start with your own page or try the sample course in Settings → About. Sample reviews have their own statistics.
 
-Email: [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Email: [support@quadbook.app](mailto:support@quadbook.app)
 
 ## Read, write and return
 
@@ -68,7 +68,7 @@ Tell us your device model, system version, app version and the steps that led to
 
 ## Contact
 
-Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ## 简体中文
 
@@ -142,4 +142,4 @@ Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
 
 ### 联系方式
 
-Horace Dong · [maxwelldhx@gmail.com](mailto:maxwelldhx@gmail.com)
+Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
