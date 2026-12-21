@@ -20,9 +20,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # GitHub Pages serves this repository under /quadbook-site. With a custom domain, set both to the domain and "".
-      SITE_URL: https://horace-maxwell.github.io/quadbook-site
-      NEXT_PUBLIC_BASE_PATH: /quadbook-site
+      # Served at the custom domain quadbook.app (set in the repository's Pages settings), so no base path.
+      SITE_URL: https://quadbook.app
+      NEXT_PUBLIC_BASE_PATH: ""
     steps:
       - uses: actions/checkout@v7
 

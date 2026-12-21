@@ -65,6 +65,7 @@ export async function SiteFooter() {
 			</div>
 
 			<div className="mt-12 flex max-w-4xl flex-col gap-3 text-xs leading-relaxed text-ink-3">
+				<p className="text-ink-2">{t("footer.thanks")}</p>
 				<p>{t("footer.credits")}</p>
 				<p>{t("footer.trademarks")}</p>
 				<p className="meta">

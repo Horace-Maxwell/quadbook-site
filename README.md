@@ -1,7 +1,7 @@
 # Quadbook website
 
 The official website of **Quadbook** (方格本), a free study notebook for iPhone, iPad and Mac:
-<https://horace-maxwell.github.io/quadbook-site/>
+<https://quadbook.app/> (the old address <https://horace-maxwell.github.io/quadbook-site/> redirects there)
 
 - `/` the product page
 - `/privacy/` the privacy policy, linked from the app and from the App Store
@@ -26,7 +26,7 @@ Requires Node.js 24+ and pnpm 12.
 
 ```bash
 pnpm install
-NEXT_PUBLIC_BASE_PATH=/quadbook-site pnpm build    # static site in out/
+pnpm build    # static site in out/
 pnpm typecheck
 pnpm exec biome ci .
 ```

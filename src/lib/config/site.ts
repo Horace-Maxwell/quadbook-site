@@ -1,7 +1,7 @@
 // A static build has no request to read the origin from: it comes from SITE_URL.
 function resolveSiteUrl() {
 	const url =
-		process.env.SITE_URL || "https://horace-maxwell.github.io/quadbook-site";
+		process.env.SITE_URL || "https://quadbook.app";
 	return url.replace(/\/+$/, "");
 }
 
