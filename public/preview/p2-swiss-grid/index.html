@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadbook — Notes, handouts and review in one notebook</title>
+<meta name="description" content="A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F2F4F6;
+  --ink: #1D3147;
+  --text: #1D3147;
+  --muted: #5B6472;
+  --hair: #C9CED6;
+  --rule: #1D3147;
+  --signal: #FFC800;          /* the one accent: used as a solid field, never as text on white */
+  --on-signal: #1D3147;
+  --band: #1D3147;
+  --on-band: #FFFFFF;
+  --on-band-muted: #B9C3CF;
+  --focus: #1D3147;
+  --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gap: clamp(.75rem, 2vw, 1.5rem);
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1A26;
+    --surface: #172331;
+    --ink: #E8EBEF;
+    --text: #E8EBEF;
+    --muted: #9BA6B4;
+    --hair: #2C3846;
+    --rule: #E8EBEF;
+    --band: #1D3147;
+    --focus: #FFC800;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 1.0625rem; line-height: 1.55; overflow-wrap: break-word; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; color: var(--ink); text-wrap: balance; }
+p { margin: 0 0 1em; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--signal); color: var(--on-signal); padding: .6rem 1rem; font-weight: 700; z-index: 10; }
+.skip:focus { top: 1rem; }
+
+/* ---------- 12-column layout grid (not drawn) ---------- */
+.frame { max-width: 90rem; margin: 0 auto; padding: 0 var(--pad); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+@media (min-width: 48rem) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .c1-3 { grid-column: 1 / 4; }  .c4-12 { grid-column: 4 / 13; }
+  .c4-8 { grid-column: 4 / 9; }  .c9-12 { grid-column: 9 / 13; }
+  .c1-12 { grid-column: 1 / 13; }
+}
+.label { font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.label span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: .95rem; margin-top: .35rem; }
+
+/* ---------- Header ---------- */
+.top { border-bottom: 2px solid var(--rule); }
+.top .grid { align-items: center; padding-top: 1rem; padding-bottom: 1rem; row-gap: .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.brand img { width: 32px; height: 32px; border-radius: 7px; }
+.nav { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: .95rem; font-weight: 600; }
+.nav a { display: inline-block; padding: .7rem 0; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+@media (min-width: 48rem) { .top .brand { grid-column: 1 / 4; } .top nav { grid-column: 4 / 13; } }
+
+/* ---------- Buttons ---------- */
+.store {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 52px; padding: .75rem 1.15rem;
+  background: var(--signal); color: var(--on-signal);
+  font-weight: 800; font-size: 1.05rem; line-height: 1.2; text-decoration: none;
+  border: 2px solid var(--signal);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.store:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+.store svg { flex: none; width: 22px; height: 22px; }
+.plain { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(3.5rem, 9vw, 7.5rem) 0; }
+section + section { border-top: 2px solid var(--rule); }
+h2 { font-size: clamp(2.1rem, 5.2vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; margin-bottom: 1.25rem; }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 36rem; }
+.head { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: clamp(2.5rem, 6vw, 5rem); }
+h1 { font-size: clamp(2.6rem, 7.6vw, 7.25rem); font-weight: 800; line-height: .96; letter-spacing: -.035em; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.facts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); }
+.facts li { padding: .55rem 0; border-bottom: 1px solid var(--hair); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+.spec { margin-top: 1.5rem; font-size: .9rem; color: var(--muted); }
+.poster { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 0; background: var(--signal); }
+.poster .phone { max-width: 17rem; margin: 0 auto; border: 6px solid #1D3147; border-bottom: 0; border-radius: 30px 30px 0 0; overflow: hidden; background: #1D3147; }
+.poster .phone img { border-radius: 24px 24px 0 0; aspect-ratio: 644 / 1100; object-fit: cover; object-position: top; width: 100%; }
+.hero-figcap { margin-top: .7rem; font-size: .88rem; color: var(--muted); }
+@media (min-width: 48rem) { .hero .lower { margin-top: 1rem; grid-row: 2; } }
+
+/* ---------- Steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem var(--gap); grid-template-columns: minmax(0, 1fr); counter-reset: step; }
+@media (min-width: 40rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps li { border-top: 6px solid var(--rule); padding-top: 1rem; display: flex; flex-direction: column; }
+.numeral { display: block; font-size: clamp(5.5rem, 11vw, 10rem); font-weight: 900; font-stretch: 85%; line-height: .82; letter-spacing: -.05em; color: var(--ink); margin: 0 0 1.25rem; font-variant-numeric: tabular-nums; }
+.numeral::after { content: ""; display: block; width: 2.5rem; height: .6rem; margin-top: 1rem; background: var(--signal); }
+.steps h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; margin-bottom: .5rem; }
+.steps p { color: var(--text); }
+.shot { margin: auto 0 0; background: var(--surface); aspect-ratio: 5 / 4; display: flex; align-items: center; justify-content: center; padding: .75rem; }
+.shot img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+
+/* ---------- Features (index table) ---------- */
+.index { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); }
+.index > li { padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-bottom: 1px solid var(--hair); }
+.index .grid { align-items: start; }
+.idx { font-size: .95rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); }
+.index h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+@media (min-width: 48rem) {
+  .index .idx { grid-column: 1 / 2; }
+  .index h3 { grid-column: 2 / 6; }
+  .index .desc, .index .vis { grid-column: 6 / 13; }
+}
+@media (min-width: 64rem) {
+  .index .desc { grid-column: 6 / 9; }
+  .index .vis { grid-column: 9 / 13; }
+}
+.vis img { background: var(--surface); width: 100%; }
+.formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.formats h4 { margin: 0 0 .4rem; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); padding-bottom: .4rem; border-bottom: 2px solid var(--rule); }
+.formats ul { list-style: none; margin: 0; padding: 0; }
+.formats li { padding: .35rem 0; border-bottom: 1px solid var(--hair); font-weight: 600; }
+
+/* ---------- Phones / Devices ---------- */
+.phones { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 48rem) { .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .phones { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.phones figure, .devices figure { margin: 0; }
+.phones img { border: 4px solid #1D3147; border-radius: 18px; }
+figcaption { margin-top: .75rem; font-size: .92rem; line-height: 1.4; color: var(--text); }
+figcaption b { display: block; font-size: .8rem; letter-spacing: .06em; color: var(--muted); }
+.devices { display: grid; gap: 2.5rem var(--gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) {
+  .devices { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .devices .d1 { grid-column: 1 / 9; } .devices .d2 { grid-column: 9 / 13; }
+  .devices .d3 { grid-column: 1 / 5; } .devices .d4 { grid-column: 5 / 13; }
+}
+.devices img { border: 1px solid var(--hair); }
+
+/* ---------- Privacy band ---------- */
+.band { background: var(--band); color: var(--on-band); }
+section.band + section { border-top: 0; }
+.band h2, .band .label, .band h3 { color: var(--on-band); }
+.band .label span { color: var(--on-band-muted); }
+.band .lead { color: var(--on-band); }
+.pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem var(--gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pillars li { border-top: 2px solid var(--on-band); padding-top: 1rem; color: var(--on-band-muted); }
+.pillars li::before { content: ""; display: block; width: .9rem; height: .9rem; background: var(--signal); margin-bottom: 1rem; }
+.pillars h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: .35rem; }
+.band a { color: var(--on-band); }
+:where(.band) :focus-visible { outline-color: var(--signal); }
+
+/* ---------- Questions ---------- */
+.qa { display: grid; gap: 0 var(--gap); grid-template-columns: minmax(0, 1fr); margin: 0; }
+@media (min-width: 64rem) { .qa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qa div { border-top: 2px solid var(--rule); padding: 1.1rem 0 1.75rem; }
+.qa dt { font-weight: 800; font-size: 1.2rem; line-height: 1.25; color: var(--ink); margin-bottom: .5rem; }
+.qa dd { margin: 0; }
+
+/* ---------- Closing ---------- */
+.closing h2 { font-size: clamp(2.5rem, 7vw, 6.5rem); letter-spacing: -.035em; margin: 0; }
+.closing .grid { align-items: end; }
+@media (min-width: 48rem) { .closing .say { grid-column: 1 / 9; } .closing .act { grid-column: 9 / 13; } }
+
+/* ---------- Footer ---------- */
+footer { border-top: 6px solid var(--rule); padding: 3rem 0 3.5rem; font-size: .95rem; }
+footer h2 { font-size: .82rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .6rem; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li a { display: inline-block; padding: .65rem 0; }
+@media (min-width: 48rem) {
+  .f1 { grid-column: 1 / 4; } .f2 { grid-column: 4 / 7; } .f3 { grid-column: 7 / 10; } .f4 { grid-column: 10 / 13; }
+}
+.thanks { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); margin: 3rem 0 2rem; padding-top: 1.25rem; border-top: 2px solid var(--rule); }
+.fine p { font-size: .85rem; color: var(--muted); max-width: 60rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="frame grid">
+    <a class="brand" href="#top" aria-label="Quadbook home"><img src="/icon-256.png" alt="" width="32" height="32">Quadbook</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#iphone">iPhone</a></li>
+        <li><a href="#devices">iPad &amp; Mac</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="frame grid">
+      <p class="label c1-3">Quadbook<span>Free for iPhone, iPad and Mac</span></p>
+      <h1 id="hero-title" class="c4-12">Notes, handouts and review in one notebook.</h1>
+
+      <div class="c4-8 lower">
+        <p class="lead">The study notebook that brings you back to the page. Write beside the handout, keep your working next to the source, and turn any step into a question.</p>
+        <div class="cta-row">
+          <a class="store" href="https://apps.apple.com/app/id6848420933">
+            <span>Download on the App Store</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="plain" href="#how">How it works</a>
+        </div>
+        <p class="spec">v1.0 · iOS &amp; iPadOS 18+ · macOS 26+ · Made by Horace Dong</p>
+      </div>
+      <ul class="facts c1-3 lower" aria-label="At a glance">
+        <li>Free</li><li>No account</li><li>No ads or tracking</li><li>Works offline</li><li>English and 简体中文</li>
+      </ul>
+      <figure class="c9-12 lower" style="margin:0">
+        <div class="poster"><div class="phone"><img src="/assets/phone/04-question.jpg" width="644" height="1400" alt="Quadbook on iPhone: a practice question built from lecture notes"></div></div>
+        <figcaption class="hero-figcap">A practice question built from lecture notes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">How it works<span>Four steps</span></p>
+        <div class="c4-12">
+          <h2 id="how-title">From handout to memory, in four steps</h2>
+          <p class="lead">Quadbook keeps the source, your working and your review in one place, so nothing you learn loses its context.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="numeral" aria-hidden="true">1</span>
+          <h3>Read the handout</h3>
+          <p>Open a PDF, an EPUB book or a Markdown file. On iPad and Mac, keep it beside your notes.</p>
+          <div class="shot"><img loading="lazy" src="/assets/detail/handout.jpg" width="1400" height="1250" alt="A handout on oscillations open in Quadbook"></div>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">2</span>
+          <h3>Work it out by hand</h3>
+          <p>Write on ruled or squared paper with Apple Pencil, or type the equations.</p>
+          <div class="shot"><img loading="lazy" src="/assets/detail/hw-formulas.jpg" width="1400" height="445" alt="Handwritten notes on simple harmonic motion"></div>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">3</span>
+          <h3>Make it a question</h3>
+          <p>Turn a step, a diagram or a model into a review card. It remembers exactly where it came from.</p>
+          <div class="shot"><img loading="lazy" src="/assets/detail/card.jpg" width="1312" height="1400" alt="A practice card asking how the period changes with the mass"></div>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">4</span>
+          <h3>Answer, then return</h3>
+          <p>Answer first, then see the explanation, and jump back to the page you wrote with one tap.</p>
+          <div class="shot"><img loading="lazy" src="/assets/detail/hw-period.jpg" width="1400" height="688" alt="The handwritten page the card came from, comparing two periods"></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">Features<span>Seven parts</span></p>
+        <div class="c4-12">
+          <h2 id="features-title">Everything a study session needs</h2>
+          <p class="lead">Built for maths, physics, engineering and every subject with working to show.</p>
+        </div>
+      </div>
+      <ul class="index">
+        <li><div class="grid">
+          <span class="idx">01</span>
+          <h3>Graphs you can test</h3>
+          <p class="desc">Predict how a graph will change, then try new values and compare the two curves without touching your notes. Turn three-dimensional surfaces too.</p>
+          <div class="vis"><img loading="lazy" src="/assets/detail/graph.jpg" width="1400" height="736" alt="A parabola with its tangent line at x = 2"></div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">02</span>
+          <h3>Practice that fits your exams</h3>
+          <p class="desc">Daily practice is spaced for you, can build up to an exam date, and prints as a worksheet with a separate answer page.</p>
+          <div class="vis"><img loading="lazy" src="/assets/detail/sheet.jpg" width="1400" height="1330" alt="A printable review sheet with numbered questions"></div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">03</span>
+          <h3>Write on the page</h3>
+          <p class="desc">Mark up PDFs, write on ruled or squared paper, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad.</p>
+          <div class="vis"><img loading="lazy" src="/assets/detail/derivation.jpg" width="1400" height="347" alt="A typed derivation from secant to tangent"></div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">04</span>
+          <h3>Hear the lecture again</h3>
+          <p class="desc">With everyone’s permission, record while you write, then tap your writing to hear that moment. Transcribe on device where the device and language support it.</p>
+          <div class="vis"></div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">05</span>
+          <h3>Every card leads back to its source</h3>
+          <p class="desc">Turn a passage, a diagram or a model into a review card. Answer first, then reveal the explanation, and open the page it came from with one tap.</p>
+          <div class="vis"><img loading="lazy" src="/assets/detail/card.jpg" width="1312" height="1400" alt="A practice card with its source path" style="max-width:18rem"></div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">06</span>
+          <h3>Your files, your folder</h3>
+          <p class="desc">Your library is a folder of ordinary files in a place you choose. Open PDFs, EPUB books, Markdown, pictures and flash-card decks. Export PDF, Markdown or a checked archive any time.</p>
+          <div class="vis formats">
+            <div><h4>Opens</h4><ul><li>PDF</li><li>EPUB</li><li>Markdown</li><li>Pictures</li><li>Flash-card decks</li></ul></div>
+            <div><h4>Exports</h4><ul><li>PDF</li><li>Markdown</li><li>Checked archive</li></ul></div>
+          </div>
+        </div></li>
+        <li><div class="grid">
+          <span class="idx">07</span>
+          <h3>At home on every screen</h3>
+          <p class="desc">Reading View reflows notes to fit iPhone. On iPad and Mac, open the handout and your notes side by side.</p>
+          <div class="vis"><img loading="lazy" src="/assets/detail/reading.jpg" width="1400" height="1325" alt="Handwritten notes reflowed in Reading View on iPhone" style="max-width:20rem"></div>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- iPhone -->
+  <section id="iphone" aria-labelledby="iphone-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">iPhone<span>Five screens</span></p>
+        <div class="c4-12">
+          <h2 id="iphone-title">In your pocket</h2>
+          <p class="lead">Everything works on iPhone too: read, write, practise and review on the bus.</p>
+        </div>
+      </div>
+      <ul class="phones">
+        <li><figure><img loading="lazy" src="/assets/phone/01-solution.jpg" width="644" height="1400" alt="Quadbook on iPhone, screenshot 1: handwriting reflowed for a small screen"><figcaption><b>01</b>Handwriting, reflowed for a small screen</figcaption></figure></li>
+        <li><figure><img loading="lazy" src="/assets/phone/05-result.jpg" width="644" height="1400" alt="Quadbook on iPhone, screenshot 2: testing the model, then saying how it went"><figcaption><b>02</b>Test the model, then say how it went</figcaption></figure></li>
+        <li><figure><img loading="lazy" src="/assets/phone/03-tangent.jpg" width="644" height="1400" alt="Quadbook on iPhone, screenshot 3: a graph inside the lesson"><figcaption><b>03</b>A graph you can try inside the lesson</figcaption></figure></li>
+        <li><figure><img loading="lazy" src="/assets/phone/02-reading.jpg" width="644" height="1400" alt="Quadbook on iPhone, screenshot 4: typed notes with real equations"><figcaption><b>04</b>Typed notes with real equations</figcaption></figure></li>
+        <li><figure><img loading="lazy" src="/assets/phone/06-story.jpg" width="644" height="1400" alt="Quadbook on iPhone, screenshot 5: a book for long reading"><figcaption><b>05</b>Books and long reading, too</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- iPad & Mac -->
+  <section id="devices" aria-labelledby="devices-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">iPad &amp; Mac<span>Bigger screens</span></p>
+        <div class="c4-12">
+          <h2 id="devices-title">On a bigger screen</h2>
+          <p class="lead">On iPad, write with Apple Pencil beside the handout. On Mac, keep the lesson, the graph and your notes open at once.</p>
+        </div>
+      </div>
+      <div class="devices">
+        <figure class="d1"><img loading="lazy" src="/assets/wide/mac-01-spread.jpg" width="1800" height="1125" alt="Quadbook on Mac: the handout and notes side by side"><figcaption><b>MAC</b>The handout and your notes side by side</figcaption></figure>
+        <figure class="d2"><img loading="lazy" src="/assets/wide/ipad-13-01-worked.jpg" width="1350" height="1800" alt="Quadbook on iPad: handwritten working on ruled paper"><figcaption><b>IPAD</b>Handwritten working on ruled paper</figcaption></figure>
+        <figure class="d3"><img loading="lazy" src="/assets/wide/ipad-13-06-sheet.jpg" width="1350" height="1800" alt="Quadbook on iPad: a review sheet made from notes"><figcaption><b>IPAD</b>A review sheet made from your notes</figcaption></figure>
+        <figure class="d4"><img loading="lazy" src="/assets/wide/mac-03-graph.jpg" width="1800" height="1125" alt="Quadbook on Mac: a graph you can test inside the lesson"><figcaption><b>MAC</b>A graph you can test, inside the lesson</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="band" id="privacy" aria-labelledby="privacy-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">Privacy<span>No account, no server</span></p>
+        <div class="c4-12">
+          <h2 id="privacy-title">Your notes are yours.</h2>
+          <p class="lead">Quadbook has no account and no server. Nothing to sign up for, nothing to lose when you leave.</p>
+        </div>
+      </div>
+      <ul class="pillars">
+        <li><h3>No account</h3>Open the app and start writing.</li>
+        <li><h3>No ads or tracking</h3>We do not analyse your use or sell personal information.</li>
+        <li><h3>Ordinary files</h3>Your library is a folder you choose. Export PDF, Markdown or an archive any time.</li>
+        <li><h3>On device</h3>Recordings stay on the device that made them. Optional study hints run on the device only.</li>
+      </ul>
+      <p style="margin-top:2.5rem"><a class="plain" href="/privacy/">Read the privacy policy</a></p>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="frame">
+      <div class="grid head">
+        <p class="label c1-3">Questions<span>Eight answers</span></p>
+        <div class="c4-12"><h2 id="faq-title">Questions</h2></div>
+      </div>
+      <div class="grid">
+        <dl class="qa c4-12">
+          <div><dt>Is Quadbook free?</dt><dd>Yes. Quadbook is free on the App Store, with no subscription, no ads and no in-app purchases.</dd></div>
+          <div><dt>Do I need an account?</dt><dd>No. Open the app and start writing. There is no sign-in and no server.</dd></div>
+          <div><dt>Which devices does it run on?</dt><dd>iPhone and iPad with iOS 18 or iPadOS 18 or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad.</dd></div>
+          <div><dt>Can I bring my notes from another app?</dt><dd>Yes. Quadbook opens PDFs, EPUB books, Markdown, pictures and flash-card decks, and a guide in the app shows how to move notes over from other note-taking apps.</dd></div>
+          <div><dt>Can I use one library on several devices?</dt><dd>Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them.</dd></div>
+          <div><dt>Can I take everything with me?</dt><dd>Any time. Export notes as PDF or Markdown, or save a checked archive of the whole library.</dd></div>
+          <div><dt>Does Quadbook use AI?</dt><dd>Only optional study hints, which use Apple’s on-device language model on supported devices, so nothing leaves your device. Quadbook does not write your answers for you.</dd></div>
+          <div><dt>How do I get help?</dt><dd>Read the <a href="/support/">Support page</a>, or email <a href="mailto:support@quadbook.app">support@quadbook.app</a>. Tell us your device, system version and app version, and the steps that led to the problem.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing" aria-labelledby="cta-title">
+    <div class="frame grid">
+      <div class="say">
+        <h2 id="cta-title">Start your next chapter in Quadbook.</h2>
+      </div>
+      <div class="act">
+        <p class="lead">Free on iPhone, iPad and Mac. No account, no ads, no subscription.</p>
+        <a class="store" href="https://apps.apple.com/app/id6848420933">
+          <span>Download on the App Store</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="grid">
+      <div class="f1">
+        <a class="brand" href="#top" aria-label="Quadbook, back to top"><img src="/icon-256.png" alt="" width="32" height="32">Quadbook</a>
+        <p style="margin-top:.75rem;color:var(--muted)">Notes, handouts and review in one notebook.</p>
+      </div>
+      <nav class="f2" aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="https://apps.apple.com/app/id6848420933">App Store</a></li></ul></nav>
+      <nav class="f3" aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li></ul></nav>
+      <div class="f4"><h2>Contact</h2><ul><li><a href="mailto:support@quadbook.app">support@quadbook.app</a></li></ul></div>
+    </div>
+    <p class="thanks">Special thanks to Jason Nang.</p>
+    <div class="fine">
+      <p>Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is built on app-landing by Bohdan (MIT License).</p>
+      <p>Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.</p>
+      <p>© 2026 Horace Dong. All rights reserved. Designed and built by Horace Dong.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

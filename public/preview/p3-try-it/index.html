@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadbook — Notes, handouts and review in one notebook</title>
+<meta name="description" content="A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: light ---------- */
+:root {
+  --ink: #1D3147;
+  --bg: #EEF0F3;          /* page: plain neutral grey */
+  --tile: #FFFFFF;        /* bento tiles */
+  --tile-2: #F6F7F9;      /* inset surfaces inside tiles */
+  --text: #1D3147;
+  --muted: #4A5563;
+  --line: #D5DAE1;
+  --line-strong: #9AA4B2;
+  --accent: #B4302A;      /* red pencil: the one stationery accent */
+  --on-accent: #FFFFFF;
+  --band: #1D3147;        /* privacy band */
+  --on-band: #FFFFFF;
+  --on-band-muted: #C9D2DD;
+  --focus: #B4302A;
+  --shadow: 0 1px 2px rgba(29, 49, 71, .06), 0 2px 8px rgba(29, 49, 71, .05);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1200px;
+}
+/* ---------- Tokens: dark ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101317; --tile: #1A1F26; --tile-2: #222831;
+    --text: #E9ECF0; --muted: #A7B0BC; --line: #2E3540; --line-strong: #5B6573;
+    --accent: #F08A80; --on-accent: #101317; --band: #1D3147; --on-band: #F2F4F7; --on-band-muted: #C3CDD9;
+    --focus: #F08A80; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101317; --tile: #1A1F26; --tile-2: #222831;
+  --text: #E9ECF0; --muted: #A7B0BC; --line: #2E3540; --line-strong: #5B6573;
+  --accent: #F08A80; --on-accent: #101317; --band: #1D3147; --on-band: #F2F4F7; --on-band-muted: #C3CDD9;
+  --focus: #F08A80; --shadow: none;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.6 var(--font);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; hyphens: manual; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--tile); color: var(--text); padding: 10px 16px; border-radius: 10px; z-index: 50; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--mono); font-size: .8125rem; letter-spacing: 0; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header { padding-block: 16px; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; text-decoration: none; min-height: 44px; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 4px; margin-left: auto; align-items: center; }
+.nav a { text-decoration: none; padding: 10px 12px; border-radius: 10px; color: var(--muted); font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { color: var(--text); background: var(--tile); }
+.theme-btn {
+  min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--tile); color: var(--text);
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+.theme-btn svg { width: 20px; height: 20px; }
+@media (max-width: 720px) {
+  .nav { order: 3; width: 100%; margin-left: -12px; }
+  .theme-btn { margin-left: auto; }
+}
+
+/* ---------- Buttons ---------- */
+.store-btn {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 0;
+  min-height: 56px; padding: 8px 22px; border-radius: 14px;
+  border: 2px solid var(--text); color: var(--text); background: transparent; text-decoration: none; line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease;
+}
+.store-btn small { font-size: .75rem; font-weight: 500; }
+.store-btn strong { font-size: 1.1875rem; font-weight: 700; }
+.store-btn:hover { background: var(--text); color: var(--bg); }
+.text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--accent); text-decoration-thickness: 2px; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(24px, 5vw, 64px) clamp(40px, 6vw, 80px); }
+.hero .wrap { display: grid; gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (min-width: 980px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.eyebrow { font-family: var(--mono); font-size: .8125rem; color: var(--muted); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2rem, 1.1rem + 3.9vw, 3.75rem); font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 .mark { color: var(--accent); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
+.hero .lead { margin-top: 20px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--muted); max-width: 34em; }
+.hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.facts { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; font-size: .875rem; }
+.spec { margin-top: 14px; color: var(--muted); font-size: .875rem; }
+
+/* ---------- Try-it widget ---------- */
+.try { background: var(--tile); border-radius: calc(var(--radius) + 6px); padding: clamp(16px, 3vw, 28px); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.try-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; margin-bottom: 16px; }
+.try-head h2 { font-size: 1.25rem; }
+.try-head p { color: var(--muted); font-size: .9375rem; }
+.card {
+  background: var(--tile-2); border-radius: var(--radius-sm); padding: clamp(16px, 3vw, 24px);
+  border-left: 6px solid var(--ink);
+}
+:root[data-theme="dark"] .card { border-left-color: #8FA6C2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card { border-left-color: #8FA6C2; } }
+.card-kicker { color: var(--muted); }
+.card-path { display: flex; flex-wrap: wrap; gap: 2px 6px; list-style: none; padding: 0; margin: 6px 0 14px; color: var(--muted); }
+.card-path li + li::before { content: "›"; margin-right: 6px; }
+.card-topic { font-weight: 600; font-size: 1rem; }
+.card-prompt { font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); font-weight: 700; margin-top: 6px; line-height: 1.3; }
+.values { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; text-align: center; background: var(--tile); border-radius: 10px; padding: 14px 10px; margin-top: 16px; }
+.values span { display: block; font-size: .8125rem; color: var(--muted); }
+.values b { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); font-weight: 700; }
+.values .factor { font-family: var(--mono); font-weight: 500; color: var(--muted); }
+.given { margin-top: 14px; color: var(--muted); font-size: .9375rem; }
+.think { margin-top: 18px; font-size: .9375rem; }
+.reveal-btn {
+  margin-top: 14px; width: 100%; min-height: 48px; border-radius: 12px; border: 0; cursor: pointer;
+  background: var(--ink); color: #FFFFFF; font: 600 1rem/1.2 var(--font); padding: 12px 16px;
+  transition: background-color .2s ease;
+}
+:root[data-theme="dark"] .reveal-btn { background: #E9ECF0; color: #101317; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reveal-btn { background: #E9ECF0; color: #101317; } }
+.reveal-btn:hover { background: #2B4563; }
+:root[data-theme="dark"] .reveal-btn:hover { background: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reveal-btn:hover { background: #FFFFFF; } }
+.answer { margin-top: 16px; border-top: 1px dashed var(--line-strong); padding-top: 16px; }
+.answer[hidden] { display: none; }
+.answer-value { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.nw { white-space: nowrap; }
+.source:focus { outline: none; }
+.answer-value span { color: var(--accent); }
+.answer p + p { margin-top: 10px; }
+.answer .note { color: var(--muted); font-size: .9375rem; }
+.answer-actions { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; align-items: center; }
+.ghost-btn { min-height: 44px; border: 0; background: none; color: var(--muted); font: 500 .9375rem var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; padding: 0 4px; }
+.source { margin: 20px 0 0; scroll-margin-top: 24px; }
+.source[hidden] { display: none; }
+.source-frame { position: relative; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); background: #FFFFFF; }
+.source-frame img { width: 100%; }
+/* A red-pencil box drawn around the line the card was made from. It settles and stays put. */
+.source-mark { position: absolute; left: 1.5%; top: 11%; width: 98%; height: 17%; border: 3px solid #B4302A; border-radius: 10px; pointer-events: none; }
+.source figcaption { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.source.arrive .source-frame { animation: arrive .45s cubic-bezier(.2,.7,.2,1) both; }
+.source.arrive .source-mark { animation: mark .5s .3s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes mark { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Loop (four steps) ---------- */
+.section { padding-block: clamp(48px, 7vw, 96px); }
+.section-head { max-width: 44em; margin-bottom: clamp(24px, 4vw, 40px); }
+.section-head h2 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem); letter-spacing: -0.015em; }
+.section-head p { margin-top: 12px; color: var(--muted); font-size: 1.0625rem; }
+.loop { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: step; }
+@media (min-width: 640px) { .loop { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .loop { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.loop li { background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px; counter-increment: step; }
+.loop li::before { content: "0" counter(step); font-family: var(--mono); color: var(--accent); font-size: .875rem; display: block; margin-bottom: 8px; }
+.loop h3 { font-size: 1.0625rem; }
+.loop p { margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+
+/* ---------- Bento ---------- */
+.bento { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.tile { background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: var(--shadow); }
+.tile-text { padding: clamp(18px, 2.5vw, 28px); }
+.tile h3 { font-size: 1.1875rem; display: flex; gap: 10px; align-items: flex-start; }
+.tile h3 svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--accent); }
+.tile p { margin-top: 8px; color: var(--muted); font-size: .9375rem; }
+.tile-media { margin-top: auto; padding: 0 clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px); }
+.tile-media .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #FFFFFF; }
+.shot.crop { aspect-ratio: 4 / 3; }
+.shot.crop img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.shot.tall { aspect-ratio: 3 / 4; }
+@media (min-width: 680px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-graph { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .t-graph { grid-column: 1 / span 4; grid-row: 1; }
+  .t-sheet { grid-column: 5 / span 2; grid-row: 1 / span 2; }
+  .t-write { grid-column: 1 / span 4; grid-row: 2; }
+  .t-card  { grid-column: 1 / span 2; grid-row: 3; }
+  .t-rec   { grid-column: 3 / span 2; grid-row: 3; }
+  .t-screen{ grid-column: 5 / span 2; grid-row: 3 / span 2; }
+  .t-files { grid-column: 1 / span 4; grid-row: 4; }
+  .t-graph, .t-write, .t-files { flex-direction: row; }
+  .t-graph .tile-text, .t-write .tile-text, .t-files .tile-text { flex: 0 0 38%; }
+  .t-graph .tile-media, .t-write .tile-media, .t-files .tile-media { margin-top: 0; flex: 1; min-width: 0; padding: 20px 20px 20px 0; display: flex; align-items: center; }
+  .t-graph .shot, .t-write .shot, .t-files .shot { width: 100%; }
+  .t-files .shot.crop { aspect-ratio: 16 / 9; }
+  /* tall tiles: the picture fills whatever height the row gives it */
+  .t-sheet .tile-media, .t-screen .tile-media { flex: 1; display: flex; }
+  .t-sheet .shot, .t-screen .shot { flex: 1; aspect-ratio: auto; min-height: 280px; position: relative; }
+  .t-sheet .shot img, .t-screen .shot img { position: absolute; inset: 0; }
+}
+.formats { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.formats li { font-family: var(--mono); font-size: .75rem; border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px 8px; }
+.formats-label { font-size: .8125rem; color: var(--muted); margin-top: 12px; }
+
+/* ---------- Devices ---------- */
+.devices { display: grid; gap: 16px; }
+@media (min-width: 860px) { .devices { grid-template-columns: repeat(12, minmax(0,1fr)); } .d-wide { grid-column: span 8; } .d-tall { grid-column: span 4; } }
+.device { margin: 0; background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; }
+.device img { border-radius: 12px; border: 1px solid var(--line); width: 100%; }
+.device.d-tall img { aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+.device figcaption { padding: 12px 6px 4px; font-size: .9375rem; color: var(--muted); }
+
+/* ---------- Phones ---------- */
+.phones { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .phones { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.phones figure { margin: 0; }
+.phones img { border-radius: 18px; border: 1px solid var(--line); background: #FFFFFF; }
+.phones figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
+
+/* ---------- Privacy band ---------- */
+.band { background: var(--band); color: var(--on-band); border-radius: calc(var(--radius) + 6px); padding: clamp(24px, 5vw, 56px); }
+.band h2 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem); }
+.band .lead { margin-top: 12px; color: var(--on-band-muted); max-width: 40em; }
+.band ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 20px; }
+@media (min-width: 640px) { .band ul { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .band ul { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.band li { border-top: 1px solid rgba(255,255,255,.28); padding-top: 14px; }
+.band h3 { font-size: 1.0625rem; }
+.band li p { margin-top: 6px; color: var(--on-band-muted); font-size: .9375rem; }
+.band a { color: var(--on-band); font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; margin-top: 16px; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 52px 16px 20px; font-weight: 600; position: relative; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 1.25rem; color: var(--accent); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 20px 18px; color: var(--muted); }
+
+/* ---------- CTA + footer ---------- */
+.cta { text-align: left; display: grid; gap: 20px; justify-items: start; background: var(--tile); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: clamp(24px, 5vw, 56px); }
+.cta h2 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem); }
+.cta p { color: var(--muted); }
+.site-footer { padding-block: 48px 40px; border-top: 1px solid var(--line); margin-top: clamp(48px, 7vw, 96px); font-size: .9375rem; }
+.foot-grid { display: grid; gap: 28px; }
+@media (min-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); } }
+.foot-grid h2 { font-size: .8125rem; font-family: var(--mono); font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.foot-grid ul { list-style: none; padding: 0; margin: 0; }
+.foot-grid li a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.foot-grid li a:hover { text-decoration: underline; }
+.thanks { margin-top: 12px; font-weight: 600; }
+.fine { margin-top: 28px; color: var(--muted); font-size: .8125rem; display: grid; gap: 10px; max-width: 70em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/icon-256.png" alt="" width="36" height="36">Quadbook</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#devices">iPad &amp; Mac</a>
+      <a href="#faq">Questions</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <button class="theme-btn" type="button" id="theme" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Free for iPhone, iPad and Mac</p>
+        <h1 id="hero-title">The study notebook that brings you back to <span class="mark">the page.</span></h1>
+        <p class="lead">Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.</p>
+        <div class="hero-actions">
+          <a class="store-btn" href="https://apps.apple.com/app/id6848420933"><small>Download on the</small><strong>App Store</strong></a>
+          <a class="text-link" href="#try">Try a card first
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li>Free</li><li>No account</li><li>No ads or tracking</li><li>Works offline</li><li lang="en">English and <span lang="zh-Hans">简体中文</span></li>
+        </ul>
+        <p class="spec mono">iOS &amp; iPadOS 18+ · macOS 26+</p>
+      </div>
+
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="try-head">
+          <h2 id="try-title">Try it right here</h2>
+          <p>A practice card from the sample course.</p>
+        </div>
+
+        <article class="card" aria-labelledby="card-prompt">
+          <p class="card-kicker mono">A practice card</p>
+          <ol class="card-path mono" aria-label="Where this card comes from">
+            <li>Week 6 Notes</li><li>Oscillations</li><li>Spring lab</li>
+          </ol>
+          <p class="card-topic">Change the mass</p>
+          <p class="card-prompt" id="card-prompt">What is the new period divided by the original period?</p>
+          <div class="values" role="group" aria-label="Mass changes from 0.5 kg to 2 kg, four times as much">
+            <div><span>Original value</span><b>0.5 kg</b></div>
+            <div class="factor" aria-hidden="true">×4<br>→</div>
+            <div><span>New value</span><b>2 kg</b></div>
+          </div>
+          <p class="given">Ideal spring, no damping, released from rest<br><span class="mono">k = 200 N/m · A = 0.04 m</span></p>
+
+          <p class="think">Think of your answer first. In Quadbook you always answer before you see the solution.</p>
+          <button class="reveal-btn" type="button" id="reveal" aria-expanded="false" aria-controls="answer">Show answer</button>
+
+          <div class="answer" id="answer" hidden>
+            <p class="answer-value">New period ÷ original period = <span>2</span></p>
+            <p>The period of a mass on a spring is <span class="nw">T = 2π√(m/k)</span>. Four times the mass gives <span class="nw">√4 = 2</span> times the period: <span class="nw">0.314 s</span> becomes <span class="nw">0.628 s</span>.</p>
+            <div class="answer-actions">
+              <a class="text-link" href="#source-page" id="back-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                Back to the page</a>
+              <button class="ghost-btn" type="button" id="again">Start over</button>
+            </div>
+            <p class="note">In the app you then say how it went, and the next review is scheduled for you.</p>
+          </div>
+        </article>
+
+        <figure class="source" id="source-page" tabindex="-1" hidden>
+          <div class="source-frame">
+            <img src="/assets/detail/hw-period.jpg" width="1400" height="688" alt="Handwritten notes comparing the period of mass m and mass 4m: T goes to 2T, because the square root of 4m over m is 2.">
+            <span class="source-mark" aria-hidden="true"></span>
+          </div>
+          <figcaption>Week 6 Notes › Oscillations: the handwritten page this card was made from.</figcaption>
+        </figure>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="loop-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="loop-title">From handout to memory, in four steps</h2>
+        <p>Quadbook keeps the source, your working and your review in one place, so nothing you learn loses its context.</p>
+      </div>
+      <ol class="loop">
+        <li><h3>Read the handout</h3><p>Open a PDF, an EPUB book or a Markdown file. On iPad and Mac, keep it beside your notes.</p></li>
+        <li><h3>Work it out by hand</h3><p>Write on ruled or squared paper with Apple Pencil, or type the equations.</p></li>
+        <li><h3>Make it a question</h3><p>Turn a step, a diagram or a model into a review card. It remembers exactly where it came from.</p></li>
+        <li><h3>Answer, then return</h3><p>Answer first, then see the explanation, and jump back to the page you wrote with one tap.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">Everything a study session needs</h2>
+        <p>Built for maths, physics, engineering and every subject with working to show.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-graph">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Graphs you can test</h3>
+            <p>Predict how a graph will change, then try new values and compare the two curves without touching your notes. Turn three-dimensional surfaces too.</p>
+          </div>
+          <div class="tile-media"><div class="shot"><img src="/assets/detail/graph.jpg" width="1400" height="736" loading="lazy" alt="A parabola with its tangent line at x = 2"></div></div>
+        </article>
+
+        <article class="tile t-sheet">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Practice that fits your exams</h3>
+            <p>Daily practice is spaced for you, can build up to an exam date, and prints as a worksheet with a separate answer page.</p>
+          </div>
+          <div class="tile-media"><div class="shot crop"><img src="/assets/detail/sheet.jpg" style="object-position:left top" width="1400" height="1330" loading="lazy" alt="A printable review sheet with numbered questions"></div></div>
+        </article>
+
+        <article class="tile t-write">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Write on the page</h3>
+            <p>Mark up PDFs, write on ruled or squared paper, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad.</p>
+          </div>
+          <div class="tile-media"><div class="shot"><img src="/assets/detail/derivation.jpg" width="1400" height="347" loading="lazy" alt="A typed derivation from secant to tangent"></div></div>
+        </article>
+
+        <article class="tile t-card">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Every card leads back to its source</h3>
+            <p>Turn a passage, a diagram or a model into a review card. Answer first, then reveal the explanation, and open the page it came from with one tap.</p>
+          </div>
+          <div class="tile-media"><div class="shot crop"><img src="/assets/detail/card.jpg" width="1312" height="1400" loading="lazy" alt="A practice card with its source path"></div></div>
+        </article>
+
+        <article class="tile t-rec">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5M8 22h8"/></svg>Hear the lecture again</h3>
+            <p>With everyone’s permission, record while you write, then tap your writing to hear that moment. Transcribe on device where the device and language support it.</p>
+          </div>
+          <div class="tile-media"><div class="shot crop"><img src="/assets/detail/hw-formulas.jpg" width="1400" height="445" loading="lazy" style="object-position:left center" alt="Handwritten notes on simple harmonic motion"></div></div>
+        </article>
+
+        <article class="tile t-screen">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>At home on every screen</h3>
+            <p>Reading View reflows notes to fit iPhone. On iPad and Mac, open the handout and your notes side by side.</p>
+          </div>
+          <div class="tile-media"><div class="shot crop"><img src="/assets/phone/01-solution.jpg" width="644" height="1400" loading="lazy" style="object-position:center top" alt="Handwritten notes reflowed in Reading View on iPhone"></div></div>
+        </article>
+        <article class="tile t-files">
+          <div class="tile-text">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Your files, your folder</h3>
+            <p>Your library is a folder of ordinary files in a place you choose. Export PDF, Markdown or a checked archive any time.</p>
+            <p class="formats-label">Opens</p>
+            <ul class="formats" aria-label="Opens"><li>PDF</li><li>EPUB</li><li>Markdown</li><li>Pictures</li><li>Flash-card decks</li></ul>
+          </div>
+          <div class="tile-media"><div class="shot crop"><img src="/assets/phone/06-story.jpg" width="644" height="1400" loading="lazy" style="object-position:center 5%" alt="An EPUB book open in Quadbook on iPhone"></div></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="devices" aria-labelledby="devices-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="devices-title">On a bigger screen</h2>
+        <p>On iPad, write with Apple Pencil beside the handout. On Mac, keep the lesson, the graph and your notes open at once.</p>
+      </div>
+      <div class="devices">
+        <figure class="device d-wide"><img src="/assets/wide/mac-01-spread.jpg" width="1800" height="1125" loading="lazy" alt="Quadbook on Mac: the oscillations handout on the left, handwritten notes on the right"><figcaption>Mac: the handout and your notes side by side</figcaption></figure>
+        <figure class="device d-tall"><img src="/assets/wide/ipad-13-01-worked.jpg" width="1350" height="1800" loading="lazy" alt="Quadbook on iPad: handwritten working on ruled paper"><figcaption>iPad: handwritten working on ruled paper</figcaption></figure>
+        <figure class="device d-tall"><img src="/assets/wide/ipad-13-06-sheet.jpg" width="1350" height="1800" loading="lazy" alt="Quadbook on iPad: a review sheet made from notes"><figcaption>iPad: a review sheet made from your notes</figcaption></figure>
+        <figure class="device d-wide"><img src="/assets/wide/mac-03-graph.jpg" width="1800" height="1125" loading="lazy" alt="Quadbook on Mac: a graph you can test inside the lesson"><figcaption>Mac: a graph you can test, inside the lesson</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="phones-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="phones-title">In your pocket</h2>
+        <p>Everything works on iPhone too: read, write, practise and review on the bus.</p>
+      </div>
+      <ul class="phones">
+        <li><figure><img src="/assets/phone/01-solution.jpg" width="644" height="1400" loading="lazy" alt="Quadbook on iPhone: handwriting reflowed for a small screen"><figcaption>Handwriting, reflowed for a small screen</figcaption></figure></li>
+        <li><figure><img src="/assets/phone/05-result.jpg" width="644" height="1400" loading="lazy" alt="Quadbook on iPhone: a spring model with rating buttons"><figcaption>Test the model, then say how it went</figcaption></figure></li>
+        <li><figure><img src="/assets/phone/03-tangent.jpg" width="644" height="1400" loading="lazy" alt="Quadbook on iPhone: a tangent-line graph inside a lesson"><figcaption>A graph you can try inside the lesson</figcaption></figure></li>
+        <li><figure><img src="/assets/phone/02-reading.jpg" width="644" height="1400" loading="lazy" alt="Quadbook on iPhone: typed notes with equations"><figcaption>Typed notes with real equations</figcaption></figure></li>
+        <li><figure><img src="/assets/phone/06-story.jpg" width="644" height="1400" loading="lazy" alt="Quadbook on iPhone: a book in reading view"><figcaption>Books and long reading, too</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <h2 id="privacy-title">Your notes are yours.</h2>
+        <p class="lead">Quadbook has no account and no server. Nothing to sign up for, nothing to lose when you leave.</p>
+        <ul>
+          <li><h3>No account</h3><p>Open the app and start writing.</p></li>
+          <li><h3>No ads or tracking</h3><p>We do not analyse your use or sell personal information.</p></li>
+          <li><h3>Ordinary files</h3><p>Your library is a folder you choose. Export PDF, Markdown or an archive any time.</p></li>
+          <li><h3>On device</h3><p>Recordings stay on the device that made them. Optional study hints run on the device only.</p></li>
+        </ul>
+        <a href="/privacy/">Read the privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-title">Questions</h2></div>
+      <div class="faq">
+        <details><summary>Is Quadbook free?</summary><p>Yes. Quadbook is free on the App Store, with no subscription, no ads and no in-app purchases.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. Open the app and start writing. There is no sign-in and no server.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or iPadOS 18 or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad.</p></details>
+        <details><summary>Can I bring my notes from another app?</summary><p>Yes. Quadbook opens PDFs, EPUB books, Markdown, pictures and flash-card decks, and a guide in the app shows how to move notes over from other note-taking apps.</p></details>
+        <details><summary>Can I use one library on several devices?</summary><p>Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them.</p></details>
+        <details><summary>Can I take everything with me?</summary><p>Any time. Export notes as PDF or Markdown, or save a checked archive of the whole library.</p></details>
+        <details><summary>Does Quadbook use AI?</summary><p>Only optional study hints, which use Apple’s on-device language model on supported devices, so nothing leaves your device. Quadbook does not write your answers for you.</p></details>
+        <details><summary>How do I get help?</summary><p>Read the <a href="/support/">Support page</a>, or email <a href="mailto:support@quadbook.app">support@quadbook.app</a>. Tell us your device, system version and app version, and the steps that led to the problem.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="cta-title">Start your next chapter in Quadbook.</h2>
+        <p>Free on iPhone, iPad and Mac. No account, no ads, no subscription.</p>
+        <a class="store-btn" href="https://apps.apple.com/app/id6848420933"><small>Download on the</small><strong>App Store</strong></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="/icon-256.png" alt="" width="36" height="36">Quadbook</a>
+        <p style="margin-top:8px;color:var(--muted)">Notes, handouts and review in one notebook.</p>
+        <p class="thanks">Special thanks to Jason Nang.</p>
+      </div>
+      <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2>
+        <ul><li><a href="#try">Try it</a></li><li><a href="#features">Features</a></li><li><a href="#devices">iPad &amp; Mac</a></li><li><a href="https://apps.apple.com/app/id6848420933">App Store</a></li></ul>
+      </nav>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2>
+        <ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="mailto:support@quadbook.app">Contact: support@quadbook.app</a></li></ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <p>Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About.</p>
+      <p>Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.</p>
+      <p>© 2026 Horace Dong. All rights reserved. Designed and built by Horace Dong.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reveal = document.getElementById('reveal');
+  const answer = document.getElementById('answer');
+  const back = document.getElementById('back-link');
+  const again = document.getElementById('again');
+  const source = document.getElementById('source-page');
+
+  reveal.addEventListener('click', () => {
+    answer.hidden = false;
+    reveal.setAttribute('aria-expanded', 'true');
+    reveal.hidden = true;
+    answer.querySelector('.answer-value').setAttribute('tabindex', '-1');
+    answer.querySelector('.answer-value').focus();
+  });
+
+  back.addEventListener('click', (e) => {
+    e.preventDefault();
+    source.hidden = false;
+    source.classList.remove('arrive');
+    void source.offsetWidth;            // restart the one-time arrival
+    source.classList.add('arrive');
+    source.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    source.focus({ preventScroll: true });
+  });
+
+  again.addEventListener('click', () => {
+    answer.hidden = true;
+    source.hidden = true;
+    source.classList.remove('arrive');
+    reveal.hidden = false;
+    reveal.setAttribute('aria-expanded', 'false');
+    reveal.focus();
+  });
+
+  // Theme toggle: follows the system until the visitor picks one.
+  const root = document.documentElement;
+  const btn = document.getElementById('theme');
+  const sys = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches;
+  const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+  label(); sys.addEventListener('change', label);
+  btn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; label(); });
+})();
+</script>
+</body>
+</html>

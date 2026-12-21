@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadbook — The study notebook that brings you back to the page</title>
+<meta name="description" content="A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F4F5F7;
+    --ink: #1D3147;          /* main colour: blue-black ink */
+    --text: #1D3147;
+    --muted: #56606C;
+    --pen: #2A4DB8;          /* the one accent: fountain-pen blue */
+    --line: #DDE1E6;
+    --line-strong: #1D3147;
+    --btn-bg: #1D3147;
+    --btn-text: #FFFFFF;
+    --focus: #2A4DB8;
+
+    --font-display: "Alegreya Sans", "Gill Sans", "Segoe UI", Candara, sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --measure: 34rem;
+    --act-space: clamp(6rem, 16vw, 13rem);
+    --ease-settle: cubic-bezier(.2, .7, .2, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1114;
+      --surface: #181B20;
+      --text: #E9EBEE;
+      --muted: #A4ABB4;
+      --pen: #8FAAF2;
+      --line: #2A2F36;
+      --line-strong: #E9EBEE;
+      --btn-bg: #E9EBEE;
+      --btn-text: #0F1114;
+      --focus: #8FAAF2;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { color: var(--pen); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute; left: var(--gutter); top: -100px;
+    background: var(--btn-bg); color: var(--btn-text);
+    padding: .75rem 1rem; border-radius: 6px; z-index: 10; text-decoration: none;
+  }
+  .skip:focus { top: 1rem; }
+
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* ---------- header ---------- */
+  .site-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .5rem 1.5rem; padding-block: 1.25rem;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: .65rem; text-decoration: none;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--text);
+    min-height: 44px;
+  }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .site-head nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .site-head nav a {
+    display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;
+    color: var(--muted); font-size: 1rem;
+  }
+  .site-head nav a:hover { color: var(--pen); text-decoration: underline; }
+
+  /* ---------- type ---------- */
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 1.3rem + 5.2vw, 5.25rem); max-width: 16ch; }
+  h2 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4rem); }
+  h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+  .mark { color: var(--pen); white-space: nowrap; position: relative; display: inline-block; }
+  .eyebrow { font-size: 1rem; color: var(--muted); margin: 0 0 1.25rem; }
+  .lead { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); color: var(--muted); max-width: var(--measure); margin: 1.5rem 0 0; text-wrap: pretty; }
+
+  /* ---------- pen underline (draws once, then stays) ---------- */
+  .stroke { display: block; width: 100%; height: .35em; margin-top: -.05em; overflow: visible; }
+  .stroke path { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
+  .js .stroke path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .is-in .stroke path, .js .stroke.is-in path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease-settle) .25s; }
+
+  /* ---------- buttons ---------- */
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+  .store {
+    display: inline-flex; align-items: center; gap: .75rem;
+    min-height: 56px; padding: .6rem 1.35rem .6rem 1.05rem;
+    background: var(--btn-bg); color: var(--btn-text);
+    border: 2px solid var(--btn-bg); border-radius: 12px; text-decoration: none;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .store:hover { background: transparent; color: var(--text); }
+  .store svg { width: 22px; height: 22px; flex: none; }
+  .store span { display: flex; flex-direction: column; line-height: 1.15; }
+  .store small { font-size: .8rem; letter-spacing: .01em; }
+  .store strong { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+  .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--text); font-weight: 600; }
+  .text-link svg { width: 18px; height: 18px; }
+
+  /* ---------- prologue ---------- */
+  .prologue { padding-top: clamp(3rem, 9vw, 7rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+  .spec { margin: 1.5rem 0 0; font-size: .95rem; color: var(--muted); }
+  .acts-index { list-style: none; padding: 0; margin: clamp(4rem, 10vw, 7rem) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .acts-index li { border-bottom: 1px solid var(--line); }
+  .acts-index a {
+    display: grid; grid-template-columns: 3.25rem 1fr; align-items: baseline; gap: 1rem;
+    padding: 1.1rem 0; text-decoration: none; min-height: 44px;
+  }
+  .acts-index .num { font-family: var(--font-display); color: var(--pen); font-size: 1.1rem; }
+  .acts-index .t { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); }
+  .acts-index a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  @media (min-width: 52rem) {
+    .acts-index { grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .acts-index li { border-bottom: 0; }
+    .acts-index li + li { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+    .acts-index a { grid-template-columns: 1fr; gap: .25rem; padding: 1.5rem 0; }
+  }
+
+  /* ---------- acts ---------- */
+  .act { padding-block: var(--act-space); border-top: 1px solid var(--line); }
+  .act-head { max-width: 44rem; }
+  .act-num { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--pen); margin-bottom: 1rem; }
+  .act-head h2 { display: inline-block; }
+  .act-head p { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); color: var(--muted); max-width: var(--measure); margin: 1.5rem 0 0; text-wrap: pretty; }
+
+  figure { margin: 0; }
+  figcaption { font-size: .95rem; color: var(--muted); margin-top: 1rem; max-width: 36rem; }
+  .shot { background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  .shot--wide { border-radius: 14px; }
+  .shot--phone { border-radius: clamp(1.5rem, 4vw, 2.6rem); }
+  .shot--paper { border-radius: 10px; background: #FFFFFF; }
+
+  .stage { margin-top: clamp(3rem, 7vw, 5.5rem); }
+
+  /* Act I */
+  .act1-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .act1-ipad { max-width: 22rem; }
+  @media (min-width: 60rem) {
+    .act1-grid { grid-template-columns: 1fr 15rem; align-items: end; }
+    .act1-ipad { max-width: none; }
+  }
+
+  /* Act II and III: two things joined by a pen arrow */
+  .pair { display: grid; gap: 1.5rem; align-items: center; justify-items: center; }
+  .pair > figure { width: 100%; }
+  .pair .phone { max-width: 20rem; }
+  .pair .paper { max-width: 36rem; }
+  .arrow { width: 64px; height: 64px; color: var(--pen); transform: rotate(90deg); }
+  .arrow path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .js .arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .is-in .arrow path { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-settle) .45s; }
+  @media (min-width: 56rem) {
+    .pair { grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+    .pair--phones { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .arrow { transform: none; width: 80px; height: 80px; }
+    .pair .phone { max-width: 21rem; }
+  }
+  .pair figure figcaption { margin-inline: auto; }
+  .label { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--text); margin-bottom: .25rem; }
+
+  .aside-note { margin: clamp(3rem, 6vw, 4.5rem) 0 0; max-width: var(--measure); color: var(--muted); font-size: 1.05rem; padding-left: 1.25rem; border-left: 2px solid var(--pen); }
+
+  /* ---------- epilogue ---------- */
+  .epilogue { padding-block: var(--act-space); border-top: 1px solid var(--line); }
+  .promises { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; gap: 2rem 3rem; }
+  @media (min-width: 44rem) { .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 72rem) { .promises { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .promises li { border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+  .promises p { margin: .5rem 0 0; color: var(--muted); font-size: 1.05rem; }
+  .policy-link { margin: 2rem 0 0; }
+  .finale { margin-top: var(--act-space); text-align: left; }
+  .finale h2 { max-width: 16ch; }
+
+  /* ---------- footer ---------- */
+  .site-foot { border-top: 1px solid var(--line); padding-block: 3.5rem 3rem; font-size: .95rem; color: var(--muted); }
+  .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+  .foot-top .brand { font-size: 1.15rem; }
+  .foot-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+  .foot-links a[href^="mailto"] { overflow-wrap: anywhere; }
+  .thanks { margin: 2.5rem 0 0; color: var(--text); font-family: var(--font-display); font-size: 1.2rem; }
+  .fine { margin: 1rem 0 0; max-width: 60rem; line-height: 1.55; }
+
+  /* ---------- reveal: settles once, never moves again ---------- */
+  .js [data-reveal] { opacity: 0; transform: translateY(16px); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; transition: opacity .8s var(--ease-settle), transform .8s var(--ease-settle); }
+  .js [data-reveal][data-delay="1"].is-in { transition-delay: .12s; }
+  .js [data-reveal][data-delay="2"].is-in { transition-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; }
+    .js .stroke path, .js .arrow path { stroke-dashoffset: 0; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <a class="brand" href="./" aria-label="Quadbook home">
+    <img src="/icon-256.png" alt="" width="36" height="36">
+    Quadbook
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#story">The story</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Prologue -->
+  <section class="wrap prologue" aria-labelledby="title">
+    <p class="eyebrow">Free for iPhone, iPad and Mac</p>
+    <h1 id="title">The study notebook that brings you back to
+      <span class="mark">the page.<svg class="stroke is-in" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 45 3, 95 10, 140 6 S 185 4, 197 7"/></svg></span>
+    </h1>
+    <p class="lead">Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.</p>
+    <div class="actions">
+      <a class="store" href="https://apps.apple.com/app/id6848420933">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+      <a class="text-link" href="#act-1">Read the story
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+      </a>
+    </div>
+    <p class="spec">No account, no ads, no subscription · iOS &amp; iPadOS 18+ · macOS 26+</p>
+
+    <nav aria-label="The story in three acts" id="story">
+      <ol class="acts-index">
+        <li><a href="#act-1"><span class="num">I</span><span class="t">Write it down</span></a></li>
+        <li><a href="#act-2"><span class="num">II</span><span class="t">Ask yourself later</span></a></li>
+        <li><a href="#act-3"><span class="num">III</span><span class="t">Find your way back</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- Act I -->
+  <section class="act" id="act-1" aria-labelledby="act-1-title">
+    <div class="wrap">
+      <header class="act-head" data-reveal>
+        <span class="act-num">Act I</span>
+        <h2 id="act-1-title">Write it down<svg class="stroke" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 7 C 50 4, 110 9, 197 5"/></svg></h2>
+        <p>Week 6, oscillations. Open the handout and work the problem out by hand right beside it.</p>
+      </header>
+
+      <div class="stage act1-grid">
+        <figure data-reveal data-delay="1">
+          <div class="shot shot--wide">
+            <img src="/assets/wide/mac-01-spread.jpg" width="1800" height="1125" loading="lazy" decoding="async"
+                 alt="Quadbook on Mac: a typed handout on oscillations on the left, handwritten notes on simple harmonic motion on the right">
+          </div>
+          <figcaption>Mac: the handout and your notes side by side.</figcaption>
+        </figure>
+        <figure class="act1-ipad" data-reveal data-delay="2">
+          <div class="shot shot--wide">
+            <img src="/assets/wide/ipad-13-01-worked.jpg" width="1350" height="1800" loading="lazy" decoding="async"
+                 alt="Quadbook on iPad: handwritten working on ruled paper, deriving the period of a spring and graphing m against 4m">
+          </div>
+          <figcaption>iPad: handwritten working on ruled paper, with Apple Pencil.</figcaption>
+        </figure>
+      </div>
+
+      <p class="aside-note" data-reveal>Mark up PDFs, write on ruled or squared paper, type equations, place pictures and edit tables.</p>
+    </div>
+  </section>
+
+  <!-- Act II -->
+  <section class="act" id="act-2" aria-labelledby="act-2-title">
+    <div class="wrap">
+      <header class="act-head" data-reveal>
+        <span class="act-num">Act II</span>
+        <h2 id="act-2-title">Ask yourself later<svg class="stroke" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 6 C 60 9, 120 3, 197 7"/></svg></h2>
+        <p>One step matters for the exam. Turn it into a review card. It remembers exactly where it came from.</p>
+      </header>
+
+      <div class="stage pair" data-reveal data-delay="1">
+        <figure class="paper">
+          <span class="label">The step</span>
+          <div class="shot shot--paper">
+            <img src="/assets/detail/hw-period.jpg" width="1400" height="688" loading="lazy" decoding="async"
+                 alt="Handwritten notes: four times the mass on the same spring doubles the period, with the two curves for m and 4m">
+          </div>
+          <figcaption>Four times the mass, same spring: T becomes 2T.</figcaption>
+        </figure>
+        <svg class="arrow" viewBox="0 0 80 80" aria-hidden="true"><path pathLength="1" d="M8 42 C 24 36, 44 44, 68 40 M56 29 L69 40 L56 51"/></svg>
+        <figure class="phone">
+          <span class="label">The card</span>
+          <div class="shot shot--phone">
+            <img src="/assets/phone/04-question.jpg" width="644" height="1400" loading="lazy" decoding="async"
+                 alt="A practice card on iPhone: change the mass from 0.5 kg to 2 kg. What is the new period divided by the original period?">
+          </div>
+          <figcaption>Its path is on the card: Week 6 Notes › Oscillations › Spring lab.</figcaption>
+        </figure>
+      </div>
+
+      <p class="aside-note" data-reveal>Daily practice is spaced for you, can build up to an exam date, and prints as a worksheet with a separate answer page.</p>
+    </div>
+  </section>
+
+  <!-- Act III -->
+  <section class="act" id="act-3" aria-labelledby="act-3-title">
+    <div class="wrap">
+      <header class="act-head" data-reveal>
+        <span class="act-num">Act III</span>
+        <h2 id="act-3-title">Find your way back<svg class="stroke" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 70 4, 130 8, 197 4"/></svg></h2>
+        <p>Weeks later the card comes back. Answer first, then see the explanation, and open the page you wrote with one tap.</p>
+      </header>
+
+      <div class="stage pair pair--phones" data-reveal data-delay="1">
+        <figure class="phone">
+          <span class="label">Answer</span>
+          <div class="shot shot--phone">
+            <img src="/assets/phone/05-result.jpg" width="644" height="1400" loading="lazy" decoding="async"
+                 alt="The answered card on iPhone: two springs with periods 0.314 s and 0.628 s, a mass slider, and the ratings I forgot, Hard, Good and Easy">
+          </div>
+          <figcaption>Test the model, then say how it went.</figcaption>
+        </figure>
+        <svg class="arrow" viewBox="0 0 80 80" aria-hidden="true"><path pathLength="1" d="M8 40 C 26 46, 46 34, 68 40 M56 29 L69 40 L56 51"/></svg>
+        <figure class="phone">
+          <span class="label">Return</span>
+          <div class="shot shot--phone">
+            <img src="/assets/phone/01-solution.jpg" width="644" height="1400" loading="lazy" decoding="async"
+                 alt="Week 6 Notes on iPhone in Reading View: the handwritten page on simple harmonic motion, reflowed to fit the screen">
+          </div>
+          <figcaption>Week 6 Notes, back on the handwritten page, reflowed for a small screen.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Epilogue -->
+  <section class="epilogue" aria-labelledby="ep-title">
+    <div class="wrap">
+      <header class="act-head" data-reveal>
+        <h2 id="ep-title">Your notes are yours.</h2>
+        <p>Quadbook has no account and no server. Nothing to sign up for, nothing to lose when you leave.</p>
+      </header>
+      <ul class="promises" data-reveal data-delay="1">
+        <li><h3>No account</h3><p>Open the app and start writing.</p></li>
+        <li><h3>No ads or tracking</h3><p>We do not analyse your use or sell personal information.</p></li>
+        <li><h3>Ordinary files</h3><p>Your library is a folder you choose. Export PDF, Markdown or an archive any time.</p></li>
+        <li><h3>On device</h3><p>Recordings stay on the device that made them. Optional study hints run on the device only.</p></li>
+      </ul>
+      <p class="policy-link"><a class="text-link" href="/privacy/">Read the privacy policy</a></p>
+
+      <div class="finale" data-reveal>
+        <h2>Start your next chapter in Quadbook.</h2>
+        <p class="lead">Free on iPhone, iPad and Mac. No account, no ads, no subscription.</p>
+        <div class="actions">
+          <a class="store" href="https://apps.apple.com/app/id6848420933">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a class="text-link" href="/support/">Read the support guide</a>
+        </div>
+        <p class="spec">iPhone and iPad with iOS or iPadOS 18 or later · Mac with macOS 26 or later · Handwriting with Apple Pencil needs a compatible iPad · English and Simplified Chinese</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="./" aria-label="Quadbook home">
+        <img src="/icon-256.png" alt="" width="36" height="36">
+        Quadbook
+      </a>
+      <nav aria-label="Help">
+        <ul class="foot-links">
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="mailto:support@quadbook.app">support@quadbook.app</a></li>
+          <li><a href="https://apps.apple.com/app/id6848420933">App Store</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="thanks">Special thanks to Jason Nang.</p>
+    <p class="fine">Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About.</p>
+    <p class="fine">Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.</p>
+    <p class="fine">© 2026 Horace Dong. All rights reserved. Designed and built by Horace Dong.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('[data-reveal]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    // Each element is revealed once and then left alone: it settles and never moves again.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+    // Anything already passed (e.g. after jumping to an anchor) is shown at once.
+    window.addEventListener('hashchange', function () {
+      items.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('is-in'); io.unobserve(el); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
