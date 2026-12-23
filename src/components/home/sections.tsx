@@ -112,8 +112,8 @@ export const Steps = ({
 						<div className="pic">
 							<img
 								src={asset("/assets/home/work.webp")}
-								width={1550}
-								height={1584}
+								width={1548}
+								height={1495}
 								loading="lazy"
 								alt={copy.write.alt}
 							/>
@@ -130,8 +130,8 @@ export const Steps = ({
 						<div className="pic">
 							<img
 								src={asset("/assets/home/back.webp")}
-								width={1320}
-								height={1384}
+								width={1282}
+								height={1344}
 								loading="lazy"
 								alt={copy.return.alt}
 							/>
