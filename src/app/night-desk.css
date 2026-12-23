@@ -65,6 +65,8 @@ button.get{border:0;cursor:pointer}
 .pic{position:relative}
 .pic img{width:100%;mix-blend-mode:multiply}
 .pen{position:absolute;background:var(--mark);opacity:.62;mix-blend-mode:multiply;border-radius:3px;transform-origin:0 50%}
+/* A whole figure, marked as the app marks the place a card came from. */
+.pen.area{opacity:.42;border-radius:clamp(5px,.7vw,9px)}
 .sheet .bleed{padding-right:0;padding-left:0}
 @media(max-width:62.49em){.sheet .bleed{padding:0;aspect-ratio:1.5;overflow:hidden;border-radius:0 0 22px 22px}.bleed .pic{position:absolute;width:108%;left:-7%;top:50%;transform:translateY(-50%);mix-blend-mode:multiply}.bleed img{-webkit-mask:linear-gradient(transparent 20%,#000 30%);mask:linear-gradient(transparent 20%,#000 30%)}}
 .jump .pen{animation:sweep .7s cubic-bezier(.6,0,.2,1) .45s backwards}
@@ -120,11 +122,10 @@ input.slide::-moz-range-thumb{width:30px;height:30px;border-radius:50%;backgroun
 
 /* The handout beside the notes */
 .sec{padding-block:clamp(80px,10vw,150px)}
-.beside{display:grid;gap:clamp(36px,5vw,80px);align-items:center}
-@media(min-width:960px){.beside{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
-.beside .lead{margin-top:18px}
-.slab{max-width:760px;width:100%;margin-inline:auto;border-radius:clamp(12px,1.4vw,18px);overflow:hidden}
+.slab{margin-top:clamp(36px,4.5vw,64px);border-radius:clamp(12px,1.4vw,18px);overflow:hidden}
 .slab img{width:100%}
+/* Narrow screens see it at the place where the two pages meet, not the whole of it too small to read. */
+@media(max-width:700px){.slab img{aspect-ratio:1;object-fit:cover;object-position:70% 50%}}
 .cap{margin-top:18px;color:var(--soft);font-size:.9375rem}
 
 /* Phones */
@@ -133,7 +134,7 @@ input.slide::-moz-range-thumb{width:30px;height:30px;border-radius:50%;backgroun
 .pocket .lead{margin-top:18px}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);align-items:start}
 .phones li:nth-child(2){margin-top:clamp(20px,4vw,60px)}
-.phones img{width:100%;aspect-ratio:644/1300;object-fit:cover;object-position:50% 100%}
+.phones img{width:100%}
 .phones .f{border-radius:clamp(12px,1.6vw,20px);overflow:hidden}
 /* On a phone three in a row would be too small to read: one and a half are shown, and the row slides. */
 @media(max-width:600px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:66%;gap:18px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phones li{scroll-snap-align:start}.phones li:nth-child(2){margin-top:0}}

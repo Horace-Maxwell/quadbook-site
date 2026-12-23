@@ -75,9 +75,12 @@ const Sheet = ({ id, index, copy, children }: SheetProps) => (
 );
 
 /** A highlighter stroke, in percent of the picture it lies on. */
-const Pen = (at: Record<"left" | "width" | "top" | "height", string>) => (
-	<span className="pen" style={at} />
-);
+const Pen = ({
+	area,
+	...at
+}: Record<"left" | "width" | "top" | "height", string> & {
+	area?: boolean;
+}) => <span className={area ? "pen area" : "pen"} style={at} />;
 
 export const Steps = ({
 	copy,
@@ -135,7 +138,7 @@ export const Steps = ({
 								loading="lazy"
 								alt={copy.return.alt}
 							/>
-							<Pen left="33.27%" width="12.85%" top="34.52%" height="3.65%" />
+							<Pen area left="52.3%" width="41%" top="33%" height="31%" />
 						</div>
 					</div>
 				</Sheet>
@@ -159,15 +162,15 @@ export const Lab = ({ copy }: { copy: HomeCopy["lab"] }) => (
 export const Beside = ({ copy }: { copy: HomeCopy["beside"] }) => (
 	<section className="sec" id="screens">
 		<div className="wrap beside">
-			<div>
+			<div className="head">
 				<h2>{copy.title}</h2>
 				<p className="lead">{copy.lead}</p>
 			</div>
 			<div className="slab">
 				<img
 					src={asset("/assets/home/spread.webp")}
-					width={1600}
-					height={2133}
+					width={2336}
+					height={1333}
 					loading="lazy"
 					alt={copy.alt}
 				/>
@@ -188,8 +191,8 @@ export const Pocket = ({ copy }: { copy: HomeCopy["pocket"] }) => (
 					<div className="f">
 						<img
 							src={asset(src)}
-							width={644}
-							height={1400}
+							width={900}
+							height={1392}
 							loading="lazy"
 							alt={alt}
 						/>

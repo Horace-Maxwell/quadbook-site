@@ -40,12 +40,12 @@
 		"return": {
 			"tab": "Return",
 			"title": "Answer, then return",
-			"text": "Answer first, then see the explanation, and jump back to the page you wrote with one tap.",
-			"alt": "The handwritten page the card came from: with four times the mass, T becomes 2T, and a graph compares the two motions"
+			"text": "Answer first, then see the explanation, and jump back to the page it came from with one tap.",
+			"alt": "The page the card came from: the spring model it asks about is marked, beside a graph of the motion"
 		}
 	},
 	"card": {
-		"from": "Week 6 Notes › Oscillations",
+		"from": "Week 6 Notes › Oscillations › Spring lab",
 		"prompt": "What is the new period divided by the original period?",
 		"before": "Original mass",
 		"after": "New mass",
@@ -74,24 +74,24 @@
 			"mac": "On iPad and Mac, keep the reading on one side and your working on the other.",
 			"soon": "On iPad, keep the reading on one side and your working on the other. The Mac app is coming soon."
 		},
-		"alt": "Quadbook on iPad: two pages of a physics handout on the left, a spring model and handwritten notes on the right"
+		"alt": "Quadbook on iPad: a physics handout on the left, the period of a spring worked out by hand on the right"
 	},
 	"pocket": {
 		"title": "The rest of it fits in your pocket",
 		"lead": "Read, write, practise and review on iPhone too. Reading View reflows notes to fit the screen.",
 		"phones": [
 			{
-				"src": "/assets/phone/04-question.jpg",
-				"alt": "A question on iPhone",
+				"src": "/assets/home/phone-solution.webp",
+				"alt": "Handwritten working in Reading View on iPhone",
+				"caption": "Your working, at a size you can read"
+			},
+			{
+				"src": "/assets/home/phone-question.webp",
+				"alt": "A question on iPhone, with a field for the answer",
 				"caption": "Answer before you see it"
 			},
 			{
-				"src": "/assets/phone/05-result.jpg",
-				"alt": "A spring model with four rating buttons on iPhone",
-				"caption": "Say how well you knew it"
-			},
-			{
-				"src": "/assets/phone/06-story.jpg",
+				"src": "/assets/home/phone-story.webp",
 				"alt": "A book on iPhone",
 				"caption": "Books and long reading"
 			}
