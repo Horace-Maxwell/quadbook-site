@@ -67,7 +67,6 @@ button.get{border:0;cursor:pointer}
 .pic img{width:100%;mix-blend-mode:multiply}
 .pen{position:absolute;background:var(--mark);opacity:.62;mix-blend-mode:multiply;border-radius:3px;transform-origin:0 50%}
 /* A whole figure, marked as the app marks the place a card came from. */
-.pen.area{opacity:.42;border-radius:clamp(5px,.7vw,9px)}
 .sheet .bleed{padding-right:0;padding-left:0}
 @media(max-width:62.49em){.sheet .bleed{padding:0;aspect-ratio:1.5;overflow:hidden;border-radius:0 0 22px 22px}.bleed .pic{position:absolute;width:108%;left:-7%;top:50%;transform:translateY(-50%);mix-blend-mode:multiply}.bleed img{-webkit-mask:linear-gradient(transparent 20%,#000 30%);mask:linear-gradient(transparent 20%,#000 30%)}}
 .jump .pen{animation:sweep .7s cubic-bezier(.6,0,.2,1) .45s backwards}

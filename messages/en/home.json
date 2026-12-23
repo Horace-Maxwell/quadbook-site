@@ -41,7 +41,7 @@
 			"tab": "Return",
 			"title": "Answer, then return",
 			"text": "Answer first, then see the explanation, and jump back to the page it came from with one tap.",
-			"alt": "The page the card came from: the spring model it asks about is marked, beside a graph of the motion"
+			"alt": "The page the card came from. A yellow frame marks the spring model it asks about, beside a graph of the motion"
 		}
 	},
 	"card": {
@@ -107,6 +107,14 @@
 			{
 				"title": "Write on the page",
 				"text": "Mark up PDFs, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad."
+			},
+			{
+				"title": "Draw it straight",
+				"text": "Drag out a line, an arrow, a box, a circle or a pair of axes. Lay a ruler at the angle you need and draw along its edge. Join two shapes with a line that follows when they move."
+			},
+			{
+				"title": "Look before you jump",
+				"text": "Touch and hold a link to another page or note to see where it goes. Answers you covered stay covered."
 			},
 			{
 				"title": "Hear the lecture again",
