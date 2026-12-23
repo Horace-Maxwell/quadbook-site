@@ -24,16 +24,16 @@ export function DayNight({ label, nightAlt, dayAlt }: DayNightProps) {
 			<div className="screen">
 				<img
 					src={asset("/assets/home/night.webp")}
-					width={2064}
-					height={1390}
+					width={2240}
+					height={1210}
 					fetchPriority="high"
 					alt={nightAlt}
 				/>
 				<div className="day">
 					<img
 						src={asset("/assets/home/day.webp")}
-						width={2064}
-						height={1390}
+						width={2240}
+						height={1210}
 						fetchPriority="high"
 						alt={dayAlt}
 					/>

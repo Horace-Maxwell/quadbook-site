@@ -92,14 +92,14 @@ export async function renderOgImage({ name, title, mark, picture }: OgProps) {
 						left: 180,
 						top: 284,
 						width: 840,
-						height: 566,
+						height: 455,
 						display: "flex",
 						borderRadius: 16,
 						overflow: "hidden",
 						border: "1px solid #2c3b49",
 					}}
 				>
-					<img src={shot} alt="" width={838} height={564} />
+					<img src={shot} alt="" width={838} height={453} />
 				</div>
 			)}
 		</div>,

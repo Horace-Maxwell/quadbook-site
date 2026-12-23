@@ -24,7 +24,7 @@ button.get{border:0;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:clamp(24px,3vw,38px)}
 .facts{margin-top:14px;color:var(--soft);font-size:.9375rem}
 @property --x{syntax:"<length-percentage>";inherits:true;initial-value:56%}
-.daynight{--knob:54px;--v:.56;--x:calc(var(--knob)/2 + (100% - var(--knob))*var(--v));position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0}
+.daynight{--knob:54px;--knob-at:24%;--v:.56;--x:calc(var(--knob)/2 + (100% - var(--knob))*var(--v));position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0}
 /* App pictures stand alone, with a hairline and no drawn device around them: Apple allows only its own pictures of its
    devices or real photographs, not a frame that stands in for one. */
 .screen,.slab,.phones .f{box-shadow:0 0 0 1px var(--hair),0 24px 70px -24px var(--edge)}
@@ -32,17 +32,18 @@ button.get{border:0;cursor:pointer}
 .screen img{width:100%}
 .screen .day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .rule{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--mark);pointer-events:none}
-.knob{position:absolute;top:62%;left:50%;width:var(--knob);height:var(--knob);transform:translate(-50%,-50%);border-radius:50%;background:var(--mark);display:grid;place-items:center;color:#14222F;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.knob{position:absolute;top:var(--knob-at);left:50%;width:var(--knob);height:var(--knob);transform:translate(-50%,-50%);border-radius:50%;background:var(--mark);display:grid;place-items:center;color:#14222F;box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .knob svg{width:26px;height:26px}
 /* The real slider lies on the knob, thumb on knob: Safari on iPhone and iPad starts a drag only on the thumb.
    A finger anywhere else on the picture scrolls the page. A mouse may press higher or lower; the middle stays the same. */
-.screen input{position:absolute;left:0;top:calc(62% - var(--knob)/2);width:100%;height:var(--knob);margin:0;opacity:0;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.screen input{position:absolute;left:0;top:calc(var(--knob-at) - var(--knob)/2);width:100%;height:var(--knob);margin:0;opacity:0;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize;touch-action:pan-y pinch-zoom}
 .screen input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob);height:var(--knob)}
 .screen input::-moz-range-thumb{width:var(--knob);height:var(--knob);border:0}
-@media(hover:hover) and (pointer:fine){.screen input{top:24%;height:76%}}
+@media(hover:hover) and (pointer:fine){.screen input{top:0;height:48%}}
 .screen input:focus-visible~.rule .knob{outline:3px solid #14222F;outline-offset:2px;box-shadow:0 0 0 8px #fff}
 @media(prefers-reduced-motion:no-preference){.daynight.intro{animation:lamp 1.9s cubic-bezier(.6,0,.15,1) .35s backwards}@keyframes lamp{from{--x:calc(100% - var(--knob)/2)}}}
-@media(max-width:600px){.screen img{width:150%;max-width:none}.daynight{--knob:46px}}
+/* On a phone the knob lies between two lines of the working. */
+@media(max-width:600px){.screen img{width:150%;max-width:none}.daynight{--knob:46px;--knob-at:61.5%}.knob{transform:translate(-50%,-50%) scale(.8)}}
 
 /* The four steps: dividers of a ring binder. Each sheet slides over the last; its tab stays in sight. */
 .desk{background:var(--desk);padding-block:clamp(72px,9vw,130px) clamp(20px,2vw,30px);border-top:1px solid var(--line)}
