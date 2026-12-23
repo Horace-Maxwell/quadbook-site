@@ -17,7 +17,7 @@
 		"rights": "© {year} {publisher}. All rights reserved.",
 		"thanks": "Special thanks to Jason Nang.",
 		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is set in Newsreader and Hanken Grotesk (SIL Open Font License) and grew from app-landing by Bohdan (MIT License).",
-		"trademarks": "Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.",
+		"trademarks": "Apple, iPhone, iPad, iPadOS, Mac, macOS and Apple Pencil are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store, iCloud and iCloud Drive are service marks of Apple Inc. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Quadbook is an independent app and is not made or endorsed by Apple.",
 		"madeBy": "Designed and built by {publisher}.",
 		"help": "Help",
 		"store": "App Store"

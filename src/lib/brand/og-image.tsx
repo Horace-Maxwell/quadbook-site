@@ -26,7 +26,7 @@ interface OgProps {
 	/** The part of the title before the highlighter line. */
 	title: string;
 	mark?: string;
-	/** A picture under public/. It stands in a frame that runs off the lower edge. */
+	/** A picture under public/. It runs off the lower edge. */
 	picture?: string;
 }
 
@@ -94,19 +94,12 @@ export async function renderOgImage({ name, title, mark, picture }: OgProps) {
 						width: 840,
 						height: 566,
 						display: "flex",
-						padding: 12,
-						borderRadius: 34,
-						background: "#05090d",
-						border: "1px solid #3a4956",
+						borderRadius: 16,
+						overflow: "hidden",
+						border: "1px solid #2c3b49",
 					}}
 				>
-					<img
-						src={shot}
-						alt=""
-						width={814}
-						height={548}
-						style={{ borderRadius: 23 }}
-					/>
+					<img src={shot} alt="" width={838} height={564} />
 				</div>
 			)}
 		</div>,

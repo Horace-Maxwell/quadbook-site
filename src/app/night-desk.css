@@ -24,8 +24,11 @@ button.get{border:0;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:clamp(24px,3vw,38px)}
 .facts{margin-top:14px;color:var(--soft);font-size:.9375rem}
 @property --x{syntax:"<length-percentage>";inherits:true;initial-value:56%}
-.daynight{--knob:54px;--v:.56;--x:calc(var(--knob)/2 + (100% - var(--knob))*var(--v));position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0;padding:clamp(8px,1.1vw,14px) clamp(8px,1.1vw,14px) 0;background:#05090D;border-radius:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0 0;box-shadow:0 0 0 1px #33424F,0 -30px 90px -30px rgba(0,0,0,.5)}
-.screen{position:relative;overflow:hidden;border-radius:clamp(13px,2.1vw,29px) clamp(13px,2.1vw,29px) 0 0}
+.daynight{--knob:54px;--v:.56;--x:calc(var(--knob)/2 + (100% - var(--knob))*var(--v));position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0}
+/* App pictures stand alone, with a hairline and no drawn device around them: Apple allows only its own pictures of its
+   devices or real photographs, not a frame that stands in for one. */
+.screen,.slab,.phones .f{box-shadow:0 0 0 1px var(--hair),0 24px 70px -24px var(--edge)}
+.screen{position:relative;overflow:hidden;border-radius:clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px) 0 0}
 .screen img{width:100%}
 .screen .day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .rule{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--mark);pointer-events:none}
@@ -120,8 +123,8 @@ input.slide::-moz-range-thumb{width:30px;height:30px;border-radius:50%;backgroun
 .beside{display:grid;gap:clamp(36px,5vw,80px);align-items:center}
 @media(min-width:960px){.beside{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
 .beside .lead{margin-top:18px}
-.slab{max-width:760px;width:100%;margin-inline:auto;padding:clamp(7px,1vw,13px);background:#05090D;border-radius:clamp(18px,2.6vw,36px);box-shadow:0 0 0 1px #3A4956,0 40px 90px -40px rgba(0,0,0,.6)}
-.slab img{width:100%;border-radius:clamp(12px,1.8vw,25px)}
+.slab{max-width:760px;width:100%;margin-inline:auto;border-radius:clamp(12px,1.4vw,18px);overflow:hidden}
+.slab img{width:100%}
 .cap{margin-top:18px;color:var(--soft);font-size:.9375rem}
 
 /* Phones */
@@ -130,8 +133,8 @@ input.slide::-moz-range-thumb{width:30px;height:30px;border-radius:50%;backgroun
 .pocket .lead{margin-top:18px}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);align-items:start}
 .phones li:nth-child(2){margin-top:clamp(20px,4vw,60px)}
-.phones img{border-radius:clamp(13px,2.6vw,36px);width:100%}
-.phones .f{padding:clamp(3px,.6vw,8px);background:#05090D;border-radius:clamp(16px,3.1vw,44px);box-shadow:0 0 0 1px #3A4956,0 30px 60px -30px rgba(0,0,0,.6)}
+.phones img{width:100%;aspect-ratio:644/1300;object-fit:cover;object-position:50% 100%}
+.phones .f{border-radius:clamp(12px,1.6vw,20px);overflow:hidden}
 /* On a phone three in a row would be too small to read: one and a half are shown, and the row slides. */
 @media(max-width:600px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:66%;gap:18px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phones li{scroll-snap-align:start}.phones li:nth-child(2){margin-top:0}}
 
