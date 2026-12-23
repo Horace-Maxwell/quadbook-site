@@ -19,11 +19,7 @@ export default function ErrorPage({
 
 	return (
 		<StatusPage title={t("title")} body={t("body")}>
-			<button
-				type="button"
-				onClick={reset}
-				className="btn-accent inline-flex h-11 items-center px-5 text-sm font-medium"
-			>
+			<button type="button" onClick={reset} className="get">
 				{t("retry")}
 			</button>
 		</StatusPage>

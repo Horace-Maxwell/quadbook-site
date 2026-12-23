@@ -48,7 +48,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
 								level === 3 ? "pl-6" : "pl-4"
 							} ${
 								activeId === id
-									? "border-ink font-medium text-ink"
+									? "border-ink text-ink"
 									: "border-transparent text-ink-2 hover:text-ink"
 							}`}
 						>

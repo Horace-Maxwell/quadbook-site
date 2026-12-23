@@ -1,44 +1,25 @@
-export type Theme = "light" | "dark";
-
+// Night by default, or what the system says (globals.css). A choice made with the button is kept here.
 const KEY = "theme";
 
-const isTheme = (value: string | null): value is Theme =>
-	value === "light" || value === "dark";
+export type Theme = "light" | "dark";
 
-export const getSystemTheme = (): Theme =>
-	window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+const systemTheme = (): Theme =>
+	matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 
-export const readSavedTheme = (): Theme | null => {
+/** Turns the page over. Choosing what the system has anyway means following the system again. */
+export function toggleTheme() {
+	const { dataset } = document.documentElement;
+	const own = systemTheme();
+	const next: Theme = (dataset.theme ?? own) === "light" ? "dark" : "light";
+	if (next === own) delete dataset.theme;
+	else dataset.theme = next;
 	try {
-		const saved = localStorage.getItem(KEY);
-		return isTheme(saved) ? saved : null;
-	} catch {
-		return null;
-	}
-};
-
-export const saveTheme = (theme: Theme) => {
-	try {
-		localStorage.setItem(KEY, theme);
+		if (next === own) localStorage.removeItem(KEY);
+		else localStorage.setItem(KEY, next);
 	} catch {
 		// Private mode: the choice just lasts until the page closes.
 	}
-};
+}
 
-export const applyTheme = (theme: Theme) => {
-	const root = document.documentElement;
-	root.classList.add("theme-switching");
-	root.classList.remove("light", "dark");
-	root.classList.add(theme);
-	setTimeout(() => root.classList.remove("theme-switching"), 150);
-	return theme;
-};
-
-// Runs before paint so a dark system never flashes light. Follows the system until a choice is saved.
-export const THEME_SCRIPT = `(function(){
-  var t;try{t=localStorage.getItem('${KEY}')}catch(e){}
-  var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
-  var r=document.documentElement;
-  r.classList.remove('light','dark');
-  r.classList.add(d?'dark':'light','js');
-})();`;
+// Runs before paint, so the page never flashes in the other theme.
+export const THEME_SCRIPT = `try{const t=localStorage.getItem('${KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}`;

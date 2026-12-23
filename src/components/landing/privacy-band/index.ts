@@ -1,1 +1,0 @@
-export { PrivacyBand } from "./PrivacyBand";

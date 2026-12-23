@@ -1,12 +1,9 @@
 export { loadLegalDocument } from "./legal";
 export {
-	type DeviceShot,
 	type FaqEntry,
-	type Feature,
-	getDeviceShots,
 	getFaqEntries,
-	getFeatures,
-	getSteps,
-	type Step,
+	getHomeCopy,
+	type HomeCopy,
 } from "./lists";
 export { fillPlaceholders } from "./placeholders";
+export { pick } from "./store-state";

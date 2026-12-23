@@ -11,7 +11,10 @@
 		},
 		{
 			"question": "Which devices does it run on?",
-			"answer": "iPhone and iPad with iOS {ios} or iPadOS {ios} or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad."
+			"answer": {
+				"mac": "iPhone and iPad with iOS {ios} or iPadOS {ios} or later, and Mac with macOS {macos} or later. Handwriting with Apple Pencil needs a compatible iPad.",
+				"soon": "iPhone and iPad with iOS {ios} or iPadOS {ios} or later. A Mac app for macOS {macos} or later is coming soon. Handwriting with Apple Pencil needs a compatible iPad."
+			}
 		},
 		{
 			"question": "Can I bring my notes from another app?",
@@ -19,7 +22,10 @@
 		},
 		{
 			"question": "Can I use one library on several devices?",
-			"answer": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them. Lecture recordings and their transcripts stay on the device that made them."
+			"answer": {
+				"mac": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them. Lecture recordings and their transcripts stay on the device that made them.",
+				"soon": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files on each device, for example in iCloud Drive, and the file service carries it between them. Lecture recordings and their transcripts stay on the device that made them."
+			}
 		},
 		{
 			"question": "Can I take everything with me?",
@@ -27,7 +33,10 @@
 		},
 		{
 			"question": "Does Quadbook use AI?",
-			"answer": "Optional study hints use Apple’s on-device language model where it is available, and that text stays on your device. On Mac you can also let an AI app you choose read or change your notes. This is off until you turn it on, and that app may send what it reads to its own company. Quadbook itself sends nothing to any AI company, and it does not write your answers for you."
+			"answer": {
+				"mac": "Optional study hints use Apple’s on-device language model where it is available, and that text stays on your device. On Mac you can also let an AI app you choose read or change your notes. This is off until you turn it on, and that app may send what it reads to its own company. Quadbook itself sends nothing to any AI company, and it does not write your answers for you.",
+				"soon": "Optional study hints use Apple’s on-device language model where it is available, and that text stays on your device. Quadbook itself sends nothing to any AI company, and it does not write your answers for you."
+			}
 		},
 		{
 			"question": "How do I get help?",

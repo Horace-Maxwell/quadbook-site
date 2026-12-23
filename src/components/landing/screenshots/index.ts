@@ -1,1 +1,0 @@
-export { Screenshots } from "./Screenshots";

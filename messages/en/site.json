@@ -1,5 +1,8 @@
 {
 	"name": "Quadbook",
 	"tagline": "Notes, handouts and review in one notebook",
-	"description": "A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page."
+	"description": {
+		"mac": "A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.",
+		"soon": "A free study notebook for iPhone and iPad, coming soon to Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page."
+	}
 }

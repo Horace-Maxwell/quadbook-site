@@ -1,0 +1,151 @@
+{
+	"hero": {
+		"title": "Notes, handouts and review in",
+		"mark": "one notebook.",
+		"lead": "Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.",
+		"get": "Download on the App Store",
+		"how": "See how it works",
+		"facts": {
+			"mac": "Free for iPhone, iPad and Mac. No account, no ads, works offline.",
+			"soon": "Free for iPhone and iPad, coming soon to Mac. No account, no ads, works offline."
+		},
+		"rating": "Rated {score} out of 5 on the App Store ({count})",
+		"lamp": "Show the page by day or by night",
+		"nightAlt": "Quadbook on iPad at night: handwritten notes on simple harmonic motion, light ink on dark ruled paper",
+		"dayAlt": "The same page by day: blue and black ink on white ruled paper"
+	},
+	"steps": {
+		"title": "One formula, from handout to memory",
+		"lead": "Follow the period of a spring through four pages. The source, your working and your review stay in one place.",
+		"read": {
+			"tab": "Read",
+			"title": "Read the handout",
+			"text": {
+				"mac": "Open a PDF, an EPUB book or a Markdown file. On iPad and Mac, keep it beside your notes.",
+				"soon": "Open a PDF, an EPUB book or a Markdown file. On iPad, keep it beside your notes."
+			},
+			"alt": "A handout on oscillations. Its last box gives the period of a spring oscillator."
+		},
+		"write": {
+			"tab": "Write",
+			"title": "Work it out by hand",
+			"text": "Write on ruled or squared paper with Apple Pencil, or type the equations.",
+			"alt": "Handwritten working: from F equals minus k x to the period, with the period highlighted, beside a drawing of the spring"
+		},
+		"ask": {
+			"tab": "Ask",
+			"title": "Make it a question",
+			"text": "Turn a step, a diagram or a model into a review card. It remembers exactly where it came from. Try this one."
+		},
+		"return": {
+			"tab": "Return",
+			"title": "Answer, then return",
+			"text": "Answer first, then see the explanation, and jump back to the page you wrote with one tap.",
+			"alt": "The handwritten page the card came from: with four times the mass, T becomes 2T, and a graph compares the two motions"
+		}
+	},
+	"card": {
+		"from": "Week 6 Notes › Oscillations",
+		"prompt": "What is the new period divided by the original period?",
+		"before": "Original mass",
+		"after": "New mass",
+		"placeholder": "Your answer",
+		"check": "Check",
+		"unknown": "I don’t know",
+		"empty": "Type an answer first.",
+		"right": "Yes, 2 times.",
+		"wrong": "Not quite. It is 2 times the original.",
+		"answer": "It is 2 times the original.",
+		"why": "The period grows with the square root of the mass, and √4 = 2.",
+		"back": "Open the page it came from"
+	},
+	"lab": {
+		"title": "Graphs you can test",
+		"lead": "Predict what a heavier block will do, then drag and see. In the app, models like this one sit inside your notes, and surfaces turn in three dimensions.",
+		"alt": "A block on a spring above a graph of its position. The dashed curve is the original mass.",
+		"mass": "Mass",
+		"play": "Play",
+		"pause": "Pause",
+		"out": "× {mass}, period × {period}"
+	},
+	"beside": {
+		"title": "The handout beside your notes",
+		"lead": {
+			"mac": "On iPad and Mac, keep the reading on one side and your working on the other.",
+			"soon": "On iPad, keep the reading on one side and your working on the other. The Mac app is coming soon."
+		},
+		"alt": "Quadbook on iPad: two pages of a physics handout on the left, a spring model and handwritten notes on the right"
+	},
+	"pocket": {
+		"title": "The rest of it fits in your pocket",
+		"lead": "Read, write, practise and review on iPhone too. Reading View reflows notes to fit the screen.",
+		"phones": [
+			{
+				"src": "/assets/phone/04-question.jpg",
+				"alt": "A question on iPhone",
+				"caption": "Answer before you see it"
+			},
+			{
+				"src": "/assets/phone/05-result.jpg",
+				"alt": "A spring model with four rating buttons on iPhone",
+				"caption": "Say how well you knew it"
+			},
+			{
+				"src": "/assets/phone/06-story.jpg",
+				"alt": "A book on iPhone",
+				"caption": "Books and long reading"
+			}
+		]
+	},
+	"features": {
+		"title": "What else is in the notebook",
+		"items": [
+			{
+				"title": "Practice that fits your exams",
+				"text": "Daily practice is spaced for you, can build up to an exam date, and prints as a worksheet with a separate answer page."
+			},
+			{
+				"title": "Write on the page",
+				"text": "Mark up PDFs, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad."
+			},
+			{
+				"title": "Hear the lecture again",
+				"text": "With everyone’s permission, record while you write, then tap your writing to hear that moment. Transcribe on device where the device and language support it."
+			},
+			{
+				"title": "Your files, your folder",
+				"text": "Your library is a folder of ordinary files in a place you choose. Open PDFs, EPUB books, Markdown, pictures and flash-card decks. Export PDF, Markdown or a checked archive any time."
+			}
+		]
+	},
+	"privacy": {
+		"title": "Your notes are yours.",
+		"items": [
+			{
+				"title": "No account",
+				"text": "Open the app and start writing. There is no server to sign in to."
+			},
+			{
+				"title": "No ads or tracking",
+				"text": "We do not analyse your use or sell personal information."
+			},
+			{
+				"title": "Ordinary files",
+				"text": "Your documents are files in a folder you choose, to keep and to copy."
+			},
+			{
+				"title": "On device",
+				"text": "Recordings stay on the device that made them. Optional study hints run on the device only."
+			}
+		],
+		"link": "Read the privacy policy"
+	},
+	"end": {
+		"title": "Start your next chapter in Quadbook.",
+		"needs": {
+			"mac": "iOS and iPadOS {ios} or later, macOS {macos} or later.",
+			"soon": "iOS and iPadOS {ios} or later. Coming soon to Mac."
+		},
+		"languages": "In English and"
+	}
+}

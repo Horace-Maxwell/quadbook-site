@@ -1,5 +1,5 @@
 {
-	"title": "{site} — {tagline}",
+	"title": "{site}: {tagline}",
 	"titleTemplate": "%s | {site}",
 	"notFound": {
 		"title": "Page not found",

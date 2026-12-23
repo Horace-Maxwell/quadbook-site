@@ -2,52 +2,40 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { AppMark } from "./app-icon";
 import { COLORS } from "./colors";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-const FONT_DIR = "node_modules/geist/dist/fonts/geist-sans";
-// satori reads static files only, not variable fonts or woff2.
-let _fonts: Promise<Buffer[]> | undefined;
-const loadOgFonts = () =>
-	(_fonts ??= Promise.all(
-		["Regular", "Medium"].map((face) =>
-			readFile(join(process.cwd(), FONT_DIR, `Geist-${face}.ttf`)),
-		),
-	));
+const inRepo = (path: string) => readFile(join(process.cwd(), path));
 
-// satori decodes PNG and JPEG only, while the screenshots are WebP.
-async function toPngDataUri(src: string) {
-	const source = src.startsWith("/")
-		? await readFile(join(process.cwd(), "public", src))
-		: Buffer.from(await (await fetch(src)).arrayBuffer());
-	const png = await sharp(source).resize({ width: 620 }).png().toBuffer();
+// satori reads neither variable fonts nor woff2, so this is one weight.
+const loadFont = () => inRepo("src/fonts/newsreader-400.woff");
+
+// satori decodes PNG and JPEG only, while the pictures are WebP.
+async function toPng(path: string, width: number) {
+	const png = await sharp(await inRepo(path))
+		.resize({ width })
+		.png()
+		.toBuffer();
 	return `data:image/png;base64,${png.toString("base64")}`;
 }
 
 interface OgProps {
 	name: string;
+	/** The part of the title before the highlighter line. */
 	title: string;
-	subtitle: string;
-	/** Path under public/ or a URL. */
-	screenshot?: string;
+	mark?: string;
+	/** A picture under public/. It stands in a frame that runs off the lower edge. */
+	picture?: string;
 }
 
-export async function renderOgImage({
-	name,
-	title,
-	subtitle,
-	screenshot,
-}: OgProps) {
-	const [regular, medium] = await loadOgFonts();
-	const phone = screenshot
-		? await toPngDataUri(screenshot).catch((error) => {
-				console.error(`OG screenshot skipped: ${screenshot}`, error);
-				return null;
-			})
-		: null;
+export async function renderOgImage({ name, title, mark, picture }: OgProps) {
+	const [serif, icon, shot] = await Promise.all([
+		loadFont(),
+		toPng("public/icon-256.png", 128),
+		picture ? toPng(picture, 1000) : null,
+	]);
 
 	return new ImageResponse(
 		<div
@@ -56,77 +44,75 @@ export async function renderOgImage({
 				height: "100%",
 				display: "flex",
 				flexDirection: "column",
-				justifyContent: "center",
-				padding: "0 80px",
-				background: COLORS.bg,
-				color: COLORS.ink,
-				fontFamily: "Geist",
+				alignItems: "center",
+				justifyContent: shot ? "flex-start" : "center",
+				paddingTop: shot ? 44 : 0,
+				background: COLORS.night,
+				color: COLORS.text,
+				fontFamily: "Newsreader",
 			}}
 		>
-			<div
-				style={{
-					display: "flex",
-					alignItems: "center",
-					gap: 20,
-					marginBottom: 40,
-				}}
-			>
-				<AppMark size={64} rounded />
-				<div style={{ fontSize: 30, color: COLORS.inkMuted }}>{name}</div>
+			<div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+				<img
+					src={icon}
+					width={44}
+					height={44}
+					alt=""
+					style={{ borderRadius: 10 }}
+				/>
+				<div style={{ fontSize: 30 }}>{name}</div>
 			</div>
 			<div
 				style={{
 					display: "flex",
 					flexDirection: "column",
-					maxWidth: phone ? 640 : 900,
-					gap: 24,
+					alignItems: "center",
+					marginTop: shot ? 22 : 34,
+					fontSize: shot ? 64 : 96,
+					lineHeight: 1.06,
+					letterSpacing: -1.6,
 				}}
 			>
-				<div
-					style={{
-						fontSize: phone ? 88 : 80,
-						fontWeight: 500,
-						lineHeight: 1.02,
-						letterSpacing: -3,
-					}}
-				>
-					{title}
-				</div>
-				<div style={{ fontSize: 30, lineHeight: 1.4, color: COLORS.inkMuted }}>
-					{subtitle}
-				</div>
+				<div>{title}</div>
+				{mark && (
+					<div
+						style={{
+							display: "flex",
+							borderBottom: `6px solid ${COLORS.mark}`,
+						}}
+					>
+						{mark}
+					</div>
+				)}
 			</div>
-			{phone && (
+			{shot && (
 				<div
 					style={{
 						position: "absolute",
-						right: 88,
-						top: 84,
-						width: 330,
-						height: 560,
+						left: 180,
+						top: 284,
+						width: 840,
+						height: 566,
 						display: "flex",
-						padding: "10px 10px 0",
-						borderRadius: "52px 52px 0 0",
-						background: COLORS.ink,
-						overflow: "hidden",
+						padding: 12,
+						borderRadius: 34,
+						background: "#05090d",
+						border: "1px solid #3a4956",
 					}}
 				>
 					<img
-						src={phone}
+						src={shot}
 						alt=""
-						width={310}
-						height={672}
-						style={{ borderRadius: "44px 44px 0 0", objectFit: "cover" }}
+						width={814}
+						height={548}
+						style={{ borderRadius: 23 }}
 					/>
 				</div>
 			)}
 		</div>,
 		{
 			...OG_SIZE,
-			fonts: [
-				{ name: "Geist", data: regular, weight: 400 },
-				{ name: "Geist", data: medium, weight: 500 },
-			],
+			fonts: [{ name: "Newsreader", data: serif, weight: 400 }],
 		},
 	);
 }

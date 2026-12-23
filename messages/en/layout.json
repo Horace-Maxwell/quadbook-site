@@ -2,35 +2,31 @@
 	"skipLink": "Skip to content",
 	"nav": {
 		"how": "How it works",
-		"try": "Try it",
+		"screens": {
+			"mac": "Mac and iPhone",
+			"soon": "iPad and iPhone"
+		},
 		"features": "Features",
-		"screenshots": "iPhone",
-		"devices": "iPad & Mac",
 		"faq": "Questions"
 	},
 	"footer": {
-		"logoAlt": "{name} app icon",
 		"product": "Product",
-		"legal": "Help",
-		"follow": "Follow us",
 		"privacy": "Privacy Policy",
 		"support": "Support",
 		"contact": "Contact",
 		"rights": "© {year} {publisher}. All rights reserved.",
 		"thanks": "Special thanks to Jason Nang.",
-		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is built on app-landing by Bohdan (MIT License).",
+		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is set in Newsreader and Hanken Grotesk (SIL Open Font License) and grew from app-landing by Bohdan (MIT License).",
 		"trademarks": "Apple, the Apple logo, iPhone, iPad, Mac, Apple Pencil and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Quadbook is an independent app and is not made or endorsed by Apple.",
-		"madeBy": "Designed and built by {publisher}."
+		"madeBy": "Designed and built by {publisher}.",
+		"help": "Help",
+		"store": "App Store"
 	},
 	"breadcrumbs": {
 		"label": "Breadcrumb",
 		"home": "Home"
 	},
-	"theme": {
-		"toLight": "Switch to light theme",
-		"toDark": "Switch to dark theme"
-	},
-	"backToTop": "Back to top",
+	"theme": "Switch between light and dark",
 	"notFound": {
 		"code": "404",
 		"title": "Page not found",

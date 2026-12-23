@@ -22,7 +22,7 @@ export async function LegalPage({ slug }: { slug: LegalSlug }) {
 	});
 
 	return (
-		<main id="main" className="px-5 pb-8 pt-8 md:px-8 md:pt-12">
+		<main id="main" className="wrap pb-24 pt-8 md:pt-12">
 			<JsonLd
 				data={breadcrumbListJsonLd([
 					{ name: t("home"), path: "/" },
@@ -32,10 +32,8 @@ export async function LegalPage({ slug }: { slug: LegalSlug }) {
 			<Breadcrumbs items={[{ label: title }]} />
 
 			<header className="mb-10 border-b border-line pb-8">
-				<h1 className="mb-3 text-4xl font-medium tracking-[-0.035em] text-ink md:text-5xl">
-					{title}
-				</h1>
-				<p className="meta">{tl("lastUpdated", { date: updated })}</p>
+				<h1 className="mb-4 text-5xl md:text-6xl">{title}</h1>
+				<p className="text-ink-2">{tl("lastUpdated", { date: updated })}</p>
 			</header>
 
 			<div className="flex gap-16">

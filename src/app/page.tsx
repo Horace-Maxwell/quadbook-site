@@ -1,15 +1,18 @@
-import { FinalCta } from "@/components/landing/cta";
-import { Demo } from "@/components/landing/demo";
-import { Devices } from "@/components/landing/devices";
-import { Faq } from "@/components/landing/faq";
-import { Features } from "@/components/landing/features";
-import { Hero } from "@/components/landing/hero";
-import { PrivacyBand } from "@/components/landing/privacy-band";
-import { Screenshots } from "@/components/landing/screenshots";
-import { Steps } from "@/components/landing/steps";
+import {
+	Beside,
+	End,
+	Features,
+	Hero,
+	Lab,
+	Pocket,
+	Privacy,
+	Questions,
+	Steps,
+} from "@/components/home/sections";
 import { JsonLd } from "@/components/seo/json-ld";
+import { messages } from "@/i18n/messages";
 import { getAppInfo } from "@/lib/app";
-import { getFaqEntries } from "@/lib/content";
+import { getFaqEntries, getHomeCopy } from "@/lib/content";
 import {
 	faqPageJsonLd,
 	homeMetadata,
@@ -20,23 +23,26 @@ import {
 export const generateMetadata = homeMetadata;
 
 export default async function HomePage() {
-	const [app, faq] = await Promise.all([getAppInfo(), getFaqEntries()]);
-	const [heroScreenshot, ...gallery] = app.screenshots;
+	const [app, copy, faq] = await Promise.all([
+		getAppInfo(),
+		getHomeCopy(),
+		getFaqEntries(),
+	]);
 
 	return (
-		<main id="main" className="px-5 md:px-8">
+		<main id="main">
 			<JsonLd data={websiteJsonLd(app)} />
 			<JsonLd data={softwareApplicationJsonLd(app)} />
 			<JsonLd data={faqPageJsonLd(faq)} />
-			<Hero app={app} screenshot={heroScreenshot} />
-			<Steps />
-			<Demo />
-			<Features />
-			{gallery.length > 0 && <Screenshots images={gallery} />}
-			<Devices />
-			<PrivacyBand />
-			<Faq />
-			<FinalCta app={app} />
+			<Hero copy={copy.hero} app={app} />
+			<Steps copy={copy.steps} card={copy.card} />
+			<Lab copy={copy.lab} />
+			<Beside copy={copy.beside} />
+			<Pocket copy={copy.pocket} />
+			<Features copy={copy.features} />
+			<Privacy copy={copy.privacy} />
+			<Questions title={messages.faq.title} items={faq} />
+			<End copy={copy.end} get={copy.hero.get} />
 		</main>
 	);
 }

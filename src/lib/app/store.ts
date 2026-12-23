@@ -14,8 +14,7 @@ async function lookupAppleApp(appId: number) {
 	return json.results?.[0];
 }
 
-// Until the app is live the lookup finds nothing and the site keeps its own config.
-// Once it is live, the link, version and the real ratings come from the store.
+// The version and the real ratings come from the store. When the lookup finds nothing the site keeps its own config.
 // The text and the icon always stay the site's own.
 export async function fetchStoreInfo(): Promise<StoreInfo> {
 	if (!STORE.fetchRealData) return {};
@@ -36,7 +35,6 @@ export async function fetchStoreInfo(): Promise<StoreInfo> {
 			ageRating: data.contentAdvisoryRating || SITE.ageRating,
 			version: data.version,
 			releaseDate: data.currentVersionReleaseDate,
-			storeLinks: { apple: SITE.appStoreUrl, google: "" },
 		};
 	} catch (error) {
 		console.error("Error fetching store data:", error);

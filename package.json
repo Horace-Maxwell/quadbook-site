@@ -18,9 +18,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"geist": "^1.10.0",
 		"marked": "^18.4.1",
-		"motion": "^15.0.2",
 		"next": "^16.5.1",
 		"next-intl": "^4.17.2",
 		"react": "^19.3.1",

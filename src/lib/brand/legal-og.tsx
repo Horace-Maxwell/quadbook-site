@@ -1,13 +1,9 @@
 import { messages } from "@/i18n/messages";
-import { getAppInfo } from "@/lib/app";
 import type { LegalSlug } from "@/lib/config/nav";
 import { renderOgImage } from "./og-image";
 
-export async function renderLegalOgImage(slug: LegalSlug) {
-	const app = await getAppInfo();
-	return renderOgImage({
-		name: app.name,
+export const renderLegalOgImage = (slug: LegalSlug) =>
+	renderOgImage({
+		name: messages.site.name,
 		title: messages.legal[slug].title,
-		subtitle: app.tagline,
 	});
-}

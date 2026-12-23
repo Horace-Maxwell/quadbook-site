@@ -3,5 +3,7 @@ Quadbook website
 Code: based on app-landing by Bohdan (https://github.com/bohd4nx/app-landing),
 MIT License, see LICENSE.
 
+Fonts: Newsreader and Hanken Grotesk, SIL Open Font License 1.1, see src/fonts/OFL-*.txt.
+
 Content: the names Quadbook and 方格本, the app icon, the screenshots and all text
 are (c) 2026 Horace Dong. All rights reserved. Not covered by the MIT License.
