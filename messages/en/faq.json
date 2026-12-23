@@ -19,15 +19,15 @@
 		},
 		{
 			"question": "Can I use one library on several devices?",
-			"answer": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them."
+			"answer": "Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them. Lecture recordings and their transcripts stay on the device that made them."
 		},
 		{
 			"question": "Can I take everything with me?",
-			"answer": "Any time. Export notes as PDF or Markdown, or save a checked archive of the whole library."
+			"answer": "Almost everything, any time. Export notes as PDF or Markdown, or save a checked archive of the whole library. Lecture recordings, their transcripts and unsaved Quick Note drafts stay on the device that made them, so check them before you erase or replace it. Text you added to a note or card from a transcript travels with the library."
 		},
 		{
 			"question": "Does Quadbook use AI?",
-			"answer": "Only optional study hints, which use Apple’s on-device language model on supported devices, so nothing leaves your device. Quadbook does not write your answers for you."
+			"answer": "Optional study hints use Apple’s on-device language model where it is available, and that text stays on your device. On Mac you can also let an AI app you choose read or change your notes. This is off until you turn it on, and that app may send what it reads to its own company. Quadbook itself sends nothing to any AI company, and it does not write your answers for you."
 		},
 		{
 			"question": "How do I get help?",

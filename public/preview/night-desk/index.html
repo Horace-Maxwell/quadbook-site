@@ -7,6 +7,7 @@
 <title>Quadbook: notes, handouts and review in one notebook</title>
 <meta name="description" content="A free study notebook for iPhone, iPad and Mac. Write beside the handout, keep your working next to the source, and turn any step into a question that brings you back to the page.">
 <meta name="color-scheme" content="dark light">
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="/icon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,14 +17,14 @@
   --bg:#0E1822;--desk:#0A121A;--line:#263747;--text:#F2F3F4;--soft:#A9B5C1;--mark:#F4D34A;
   --btn:#F2F3F4;--on-btn:#0E1822;--ink-band:#1D3147;--ink-soft:#BECAD6;
   --paper:#F3F4F5;--paper-old:#B7C0CA;--on-paper:#14222F;--on-paper-soft:#4B5A69;--paper-line:#D5DAE0;--edge:rgba(0,0,0,.55);
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --focus:var(--mark);--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(20px,5vw,64px);color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]){
   --bg:#FFF;--desk:#E6EAEF;--line:#D8DEE5;--text:#14222F;--soft:#4B5A69;--btn:#1D3147;--on-btn:#FFF;
-  --paper:#FFF;--paper-old:#CBD3DC;--edge:rgba(20,34,47,.26);color-scheme:light}}
+  --paper:#FFF;--paper-old:#CBD3DC;--edge:rgba(20,34,47,.26);--focus:#1D3147;color-scheme:light}}
 :root[data-theme=light]{
   --bg:#FFF;--desk:#E6EAEF;--line:#D8DEE5;--text:#14222F;--soft:#4B5A69;--btn:#1D3147;--on-btn:#FFF;
-  --paper:#FFF;--paper-old:#CBD3DC;--edge:rgba(20,34,47,.26);color-scheme:light}
+  --paper:#FFF;--paper-old:#CBD3DC;--edge:rgba(20,34,47,.26);--focus:#1D3147;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -35,7 +36,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 h2{font-size:clamp(2.125rem,1.3rem + 3vw,3.75rem)}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1296px;margin-inline:auto;padding-inline:var(--gut)}
 .skip{position:absolute;left:12px;top:-80px;background:var(--btn);color:var(--on-btn);padding:12px 18px;border-radius:10px;z-index:9}
 .skip:focus{top:12px}
@@ -65,30 +66,37 @@ header nav a:hover{color:var(--text)}
 .hero .lead{max-width:35em;margin:clamp(20px,2.4vw,32px) auto 0}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:clamp(24px,3vw,38px)}
 .facts{margin-top:14px;color:var(--soft);font-size:.9375rem}
-@property --x{syntax:"<percentage>";inherits:true;initial-value:56%}
-.daynight{--x:56%;position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0;padding:clamp(8px,1.1vw,14px) clamp(8px,1.1vw,14px) 0;background:#05090D;border-radius:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0 0;box-shadow:0 0 0 1px #33424F,0 -30px 90px -30px rgba(0,0,0,.5)}
+@property --x{syntax:"<length-percentage>";inherits:true;initial-value:56%}
+.daynight{--knob:54px;--v:.56;--x:calc(var(--knob)/2 + (100% - var(--knob))*var(--v));position:relative;max-width:1120px;margin:clamp(36px,4vw,60px) auto 0;padding:clamp(8px,1.1vw,14px) clamp(8px,1.1vw,14px) 0;background:#05090D;border-radius:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0 0;box-shadow:0 0 0 1px #33424F,0 -30px 90px -30px rgba(0,0,0,.5)}
 .screen{position:relative;overflow:hidden;border-radius:clamp(13px,2.1vw,29px) clamp(13px,2.1vw,29px) 0 0}
 .screen img{width:100%}
 .screen .day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .rule{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--mark);pointer-events:none}
-.knob{position:absolute;top:62%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:var(--mark);display:grid;place-items:center;color:#14222F;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.knob{position:absolute;top:62%;left:50%;width:var(--knob);height:var(--knob);transform:translate(-50%,-50%);border-radius:50%;background:var(--mark);display:grid;place-items:center;color:#14222F;box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .knob svg{width:26px;height:26px}
-.screen input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.screen input:focus-visible~.rule .knob{outline:3px solid #fff;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.daynight.intro{animation:lamp 1.9s cubic-bezier(.6,0,.15,1) .35s backwards}@keyframes lamp{from{--x:100%}}}
-@media(max-width:600px){.screen img{width:150%;max-width:none}.knob{width:46px;height:46px}}
+/* The real slider lies on the knob, thumb on knob: Safari on iPhone and iPad starts a drag only on the thumb.
+   A finger anywhere else on the picture scrolls the page. A mouse may press higher or lower; the middle stays the same. */
+.screen input{position:absolute;left:0;top:calc(62% - var(--knob)/2);width:100%;height:var(--knob);margin:0;opacity:0;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.screen input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob);height:var(--knob)}
+.screen input::-moz-range-thumb{width:var(--knob);height:var(--knob);border:0}
+@media(hover:hover) and (pointer:fine){.screen input{top:24%;height:76%}}
+.screen input:focus-visible~.rule .knob{outline:3px solid #14222F;outline-offset:2px;box-shadow:0 0 0 8px #fff}
+@media(prefers-reduced-motion:no-preference){.daynight.intro{animation:lamp 1.9s cubic-bezier(.6,0,.15,1) .35s backwards}@keyframes lamp{from{--x:calc(100% - var(--knob)/2)}}}
+@media(max-width:600px){.screen img{width:150%;max-width:none}.daynight{--knob:46px}}
 
 /* The four steps: dividers of a ring binder. Each sheet slides over the last; its tab stays in sight. */
 .desk{background:var(--desk);padding-block:clamp(72px,9vw,130px) clamp(20px,2vw,30px);border-top:1px solid var(--line)}
 .head{max-width:46rem}
 .head .lead{margin-top:18px}
 .deck{display:flow-root;--tab:46px;margin-top:clamp(36px,5vw,64px);padding-top:var(--tab)}
-.sheet{position:relative;color:var(--on-paper);background:var(--paper);border-radius:22px;margin-bottom:calc(var(--tab) + 14px);--h:clamp(590px,min(100vh - 150px,59vw),720px);
+.sheet{position:relative;--focus:#1D3147;color:var(--on-paper);background:var(--paper);border-radius:22px;margin-bottom:calc(var(--tab) + 14px);--h:clamp(590px,min(100vh - 150px,59vw),720px);
   box-shadow:0 -14px 34px -10px var(--edge),0 -1px 0 rgba(20,34,47,.1);display:grid;align-items:center;overflow:visible;scroll-margin-top:72px}
 .tab{position:absolute;top:calc(1px - var(--tab));left:calc(22px + var(--i)*(100% - 44px)/4);width:calc((100% - 44px)/4 - 6px);height:var(--tab);display:flex;align-items:center;justify-content:center;gap:10px;
   background:var(--paper);border-radius:13px 13px 0 0;text-decoration:none;font-weight:600;font-size:.9688rem;color:var(--on-paper);box-shadow:0 -8px 18px -6px var(--edge);clip-path:inset(-24px -24px 0 -24px);transition:background-color .25s}
 .tab b{font:500 1.25rem/1 var(--serif);color:var(--on-paper-soft)}
 .past>.tab{background:var(--paper-old)}
+.past>.tab b{color:var(--on-paper)}
+.tab:focus-visible{outline-offset:-6px}
 .say{padding:clamp(26px,4vw,64px)}
 .say h3{font-size:clamp(1.875rem,1.2rem + 2.2vw,3.125rem)}
 .say p{margin-top:16px;color:var(--on-paper-soft);font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);max-width:27em;text-wrap:pretty}
@@ -97,21 +105,23 @@ header nav a:hover{color:var(--text)}
 .pic img{width:100%;mix-blend-mode:multiply}
 .pen{position:absolute;background:var(--mark);opacity:.62;mix-blend-mode:multiply;border-radius:3px;transform-origin:0 50%}
 .sheet .bleed{padding-right:0;padding-left:0}
-@media(max-width:999px){.sheet .bleed{padding:0;aspect-ratio:1.5;overflow:hidden;border-radius:0 0 22px 22px}.bleed .pic{position:absolute;width:108%;left:-7%;top:50%;transform:translateY(-50%)}.bleed img{-webkit-mask:linear-gradient(transparent 20%,#000 30%);mask:linear-gradient(transparent 20%,#000 30%)}}
+@media(max-width:62.49em){.sheet .bleed{padding:0;aspect-ratio:1.5;overflow:hidden;border-radius:0 0 22px 22px}.bleed .pic{position:absolute;width:108%;left:-7%;top:50%;transform:translateY(-50%);mix-blend-mode:multiply}.bleed img{-webkit-mask:linear-gradient(transparent 20%,#000 30%);mask:linear-gradient(transparent 20%,#000 30%)}}
 .jump .pen{animation:sweep .7s cubic-bezier(.6,0,.2,1) .45s backwards}
 @keyframes sweep{from{transform:scaleX(0)}}
-@media(min-width:1000px){
+/* These widths and heights are in em, so with very large text the sheets flow one after another. */
+@media(min-width:62.5em){
   .sheet{grid-template-columns:minmax(0,37fr) minmax(0,63fr)}
   .say{padding-right:20px}.art{padding:clamp(28px,3vw,44px) clamp(28px,3.4vw,52px) clamp(28px,3vw,44px) 0}
 }
-@media(min-width:1000px){
+@media(min-width:62.5em){
   .sheet{height:var(--h)}
   .art{height:100%;display:grid;align-items:center;overflow:hidden;border-radius:0 22px 22px 0}
   .tall{width:min(100%,calc((var(--h) - 72px)*1.12));margin-inline:auto}
   .bleed .pic{width:max(100%,calc(var(--h)*.97))}
   .bleed img{-webkit-mask:linear-gradient(90deg,transparent,#000 9%);mask:linear-gradient(90deg,transparent,#000 9%)}
 }
-@media(min-width:1000px) and (min-height:680px){.sheet{position:sticky;top:calc(var(--tab) + 24px);margin-bottom:calc(var(--tab) + 9vh)}}
+@media(min-width:62.5em) and (max-height:42.49em){#ask{height:auto;min-height:var(--h)}}
+@media(min-width:62.5em) and (min-height:42.5em){.sheet{position:sticky;top:calc(var(--tab) + 24px);margin-bottom:calc(var(--tab) + 9vh)}}
 @media(max-width:520px){.tab{gap:6px;font-size:.875rem}.tab b{font-size:1.0625rem}.deck{--tab:44px}.sheet{margin-inline:-8px}}
 
 /* The question on the third sheet: it can be answered here */
@@ -123,16 +133,16 @@ header nav a:hover{color:var(--text)}
 .masses strong{display:block;font-size:1.625rem;line-height:1.2;color:var(--on-paper);font-weight:600}
 .masses div:last-child strong{color:#17663F}
 .answer{display:flex;flex-wrap:wrap;gap:10px}
-.answer input{flex:1 1 170px;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid #AEB8C3;background:#fff;color:#14222F}
+.answer input{flex:1 1 170px;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid #7A8896;background:#fff;color:#14222F}
 .answer input::placeholder{color:#5D6B79;opacity:1}
 .b{min-height:52px;padding:0 22px;border-radius:12px;border:0;background:#1D3147;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .b.quiet{background:#E8ECF1;color:#14222F}
-.told{border-top:1px solid var(--paper-line);margin-top:20px;padding-top:18px}
+.told:not(:empty){border-top:1px solid var(--paper-line);margin-top:20px;padding-top:18px}
 .told p{margin-bottom:16px}
 .told strong{font-weight:600}
 
 /* Spring */
-.band{background:var(--ink-band);color:#F2F3F4;padding-block:clamp(72px,9vw,132px)}
+.band{--focus:var(--mark);background:var(--ink-band);color:#F2F3F4;padding-block:clamp(72px,9vw,132px)}
 .band .lead{color:var(--ink-soft)}
 .lab{display:grid;gap:clamp(28px,4vw,72px);align-items:center}
 @media(min-width:960px){.lab{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
@@ -186,7 +196,7 @@ details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:21px;font:400 1.375rem/1.25 var(--serif)}
 summary::-webkit-details-marker{display:none}
-summary svg{flex:none;width:20px;height:20px;transition:transform .2s;color:var(--soft)}
+summary svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .2s;color:var(--soft)}
 details[open] summary svg{transform:rotate(45deg)}
 details p{padding-bottom:24px;color:var(--soft);max-width:42em}
 
@@ -205,8 +215,10 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
 .thanks{margin-top:12px;font:400 1.1875rem/1.4 var(--serif)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<noscript><style>.theme,.ctl,.answer,#lamp,.knob{display:none}</style></noscript>
 </head>
 <body>
+<!-- This page says "iPhone, iPad and Mac" throughout. It becomes the home page only once the Mac app is on sale in the App Store. -->
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
   <a class="brand" href="#main"><img src="/icon-256.png" alt="" width="34" height="34">Quadbook</a>
@@ -224,7 +236,7 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
     <div class="screen">
       <img src="night.webp" width="2064" height="1390" fetchpriority="high" alt="Quadbook on iPad at night: handwritten notes on simple harmonic motion, light ink on dark ruled paper">
       <div class="day"><img src="day.webp" width="2064" height="1390" fetchpriority="high" alt="The same page by day: blue and black ink on white ruled paper"></div>
-      <input id="lamp" type="range" min="0" max="100" value="56" aria-label="Show the page by day or by night">
+      <input id="lamp" type="range" min="0" max="100" value="56" autocomplete="off" aria-label="Show the page by day or by night">
       <div class="rule"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
     </div>
   </div>
@@ -243,13 +255,14 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
       <div class="say"><h3>Make it a question</h3><p>Turn a step, a diagram or a model into a review card. It remembers exactly where it came from. Try this one.</p></div>
       <div class="art"><form class="card" id="card" novalidate>
         <p class="from">Week 6 Notes › Oscillations</p>
-        <h4>What is the new period divided by the original period?</h4>
+        <h4 id="q">What is the new period divided by the original period?</h4>
         <div class="masses"><div>Original mass<strong>0.5 kg</strong></div><div aria-hidden="true">→</div><div>New mass<strong>2 kg</strong></div></div>
-        <div class="answer"><input id="guess" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="b" type="submit">Check</button><button class="b quiet" type="button" id="dunno">I don’t know</button></div>
-        <div class="told" id="told" aria-live="polite" hidden></div>
+        <div class="answer"><input id="guess" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-labelledby="q"><button class="b" type="submit">Check</button><button class="b quiet" type="button" id="dunno">I don’t know</button></div>
+        <div class="told" id="told" aria-live="polite"></div>
+        <noscript><p class="told">It is 2 times the original. The period grows with the square root of the mass, and √4 = 2.</p></noscript>
       </form></div></li>
     <li class="sheet" id="return" style="--i:3"><a class="tab" href="#return"><b>4</b>Return</a>
-      <div class="say"><h3>Answer, then return</h3><p>Answer first, then see the explanation, and jump back to the page you wrote with one tap.</p></div>
+      <div class="say"><h3 tabindex="-1">Answer, then return</h3><p>Answer first, then see the explanation, and jump back to the page you wrote with one tap.</p></div>
       <div class="art bleed"><div class="pic"><img src="back.webp" width="1600" height="1677" loading="lazy" alt="The handwritten page the card came from: with four times the mass, T becomes 2T, and a graph compares the two motions"><span class="pen" style="left:33.27%;width:12.85%;top:34.52%;height:3.65%"></span></div></div></li>
   </ol>
 </div></section>
@@ -258,8 +271,8 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
   <div><h2>Graphs you can test</h2><p class="lead">Predict what a heavier block will do, then drag and see. In the app, models like this one sit inside your notes, and surfaces turn in three dimensions.</p></div>
   <div>
     <svg id="spring" viewBox="0 0 760 400" role="img" aria-label="A block on a spring above a graph of its position. The dashed curve is the original mass.">
-      <path d="M40 34v72M40 106H720" stroke="#6C8197" stroke-width="2" fill="none"/><path id="coil" stroke="#BECAD6" stroke-width="3" fill="none" stroke-linejoin="round"/><rect id="block" y="50" width="54" height="54" rx="7" fill="#F4D34A"/>
-      <path d="M40 268H720M40 158V378" stroke="#6C8197" stroke-width="2" fill="none"/><path id="old" stroke="#BECAD6" stroke-width="3" stroke-dasharray="8 8" fill="none"/><path id="now" stroke="#F4D34A" stroke-width="4" fill="none"/><circle id="dot" r="9" fill="#F4D34A"/>
+      <path d="M40 34v72M40 106H720" stroke="#6C8197" stroke-width="2" fill="none"/><path id="coil" d="M40 77H58L66.5 62L83.5 92L100.5 62L117.5 92L134.5 62L151.5 92L168.5 62L185.5 92L202.5 62L219.5 92L236.5 62L253.5 92L270.5 62L287.5 92L304.5 62L321.5 92L338.5 62L355.5 92L372.5 62L389.5 92L406.5 62L423.5 92L432 77H450" stroke="#BECAD6" stroke-width="3" fill="none" stroke-linejoin="round"/><rect id="block" x="450" y="50" width="54" height="54" rx="7" fill="#F4D34A"/>
+      <path d="M40 268H720M40 158V378" stroke="#6C8197" stroke-width="2" fill="none"/><path id="old" d="M40 180C71 180 94 356 125 356S179 180 210 180S264 356 295 356S349 180 380 180S434 356 465 356S519 180 550 180S604 356 635 356S689 180 720 180" stroke="#BECAD6" stroke-width="3" stroke-dasharray="8 8" fill="none"/><path id="now" d="M40 180C102 180 148 356 210 356S318 180 380 180S488 356 550 356S658 180 720 180" stroke="#F4D34A" stroke-width="4" fill="none"/><circle id="dot" cx="40" cy="180" r="9" fill="#F4D34A"/>
       <text x="22" y="168" text-anchor="middle" font-style="italic">x</text><text x="734" y="274" font-style="italic">t</text>
     </svg>
     <div class="ctl"><button type="button" id="play">Play</button><label><span>Mass</span><input class="slide" id="mass" type="range" min="1" max="4" step="0.25" value="4"></label><output id="out" for="mass"></output></div>
@@ -304,14 +317,14 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
 <section class="sec" id="faq"><div class="wrap qa">
   <h2>Questions</h2>
   <div id="qs">
-    <details><summary>Is Quadbook free?</summary><p>Yes. Quadbook is free on the App Store, with no subscription, no ads and no in-app purchases.</p></details>
-    <details><summary>Do I need an account?</summary><p>No. Open the app and start writing. There is no sign-in and no server.</p></details>
-    <details><summary>Which devices does it run on?</summary><p>iPhone and iPad with iOS 18 or iPadOS 18 or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad.</p></details>
-    <details><summary>Can I bring my notes from another app?</summary><p>Yes. Quadbook opens PDFs, EPUB books, Markdown, pictures and flash-card decks, and a guide in the app shows how to move notes over from other note-taking apps.</p></details>
-    <details><summary>Can I use one library on several devices?</summary><p>Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them.</p></details>
-    <details><summary>Can I take everything with me?</summary><p>Any time. Export notes as PDF or Markdown, or save a checked archive of the whole library.</p></details>
-    <details><summary>Does Quadbook use AI?</summary><p>Only optional study hints, which use Apple’s on-device language model on supported devices, so nothing leaves your device. Quadbook does not write your answers for you.</p></details>
-    <details><summary>How do I get help?</summary><p>Read the <a href="/support/">Support page</a>, or email <a href="mailto:support@quadbook.app">support@quadbook.app</a>. Tell us your device, system version and app version, and the steps that led to the problem.</p></details>
+    <details><summary>Is Quadbook free?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Yes. Quadbook is free on the App Store, with no subscription, no ads and no in-app purchases.</p></details>
+    <details><summary>Do I need an account?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>No. Open the app and start writing. There is no sign-in and no server.</p></details>
+    <details><summary>Which devices does it run on?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>iPhone and iPad with iOS 18 or iPadOS 18 or later, and Mac with macOS 26 or later. Handwriting with Apple Pencil needs a compatible iPad.</p></details>
+    <details><summary>Can I bring my notes from another app?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Yes. Quadbook opens PDFs, EPUB books, Markdown, pictures and flash-card decks, and a guide in the app shows how to move notes over from other note-taking apps.</p></details>
+    <details><summary>Can I use one library on several devices?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Yes. Your library is a folder of ordinary files. Pick the same private folder in Files or Finder on each device, for example in iCloud Drive, and the file service carries it between them. Lecture recordings and their transcripts stay on the device that made them.</p></details>
+    <details><summary>Can I take everything with me?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Almost everything, any time. Export notes as PDF or Markdown, or save a checked archive of the whole library. Lecture recordings, their transcripts and unsaved Quick Note drafts stay on the device that made them, so check them before you erase or replace it. Text you added to a note or card from a transcript travels with the library.</p></details>
+    <details><summary>Does Quadbook use AI?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Optional study hints use Apple’s on-device language model where it is available, and that text stays on your device. On Mac you can also let an AI app you choose read or change your notes. This is off until you turn it on, and that app may send what it reads to its own company. Quadbook itself sends nothing to any AI company, and it does not write your answers for you.</p></details>
+    <details><summary>How do I get help?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Read the <a href="/support/">Support page</a>, or email <a href="mailto:support@quadbook.app">support@quadbook.app</a>. Tell us your device, system version and app version, and the steps that led to the problem.</p></details>
   </div>
 </div></section>
 
@@ -339,12 +352,15 @@ footer h2{font:600 .9375rem/1.4 var(--sans);letter-spacing:0;color:var(--soft)}
 <script>
 {
 const $=id=>document.getElementById(id), root=document.documentElement, calm=matchMedia('(prefers-reduced-motion: reduce)');
-$('theme').onclick=()=>{const light=root.dataset.theme?root.dataset.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;root.dataset.theme=light?'dark':'light'};
-for(const s of document.querySelectorAll('summary'))s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>');
+// Choosing the theme the system has anyway means following the system again. The other pages use the same key.
+const day=matchMedia('(prefers-color-scheme: light)');
+$('theme').onclick=()=>{const own=day.matches?'light':'dark',next=(root.dataset.theme||own)==='light'?'dark':'light';
+  if(next===own)delete root.dataset.theme;else root.dataset.theme=next;
+  try{if(next===own)localStorage.removeItem('theme');else localStorage.setItem('theme',next)}catch{}};
 
 // Day and night
 const dn=$('dn'), lamp=$('lamp');
-lamp.oninput=()=>{dn.classList.remove('intro');dn.style.setProperty('--x',lamp.value+'%')};
+lamp.oninput=()=>{dn.classList.remove('intro');dn.style.setProperty('--v',lamp.value/100)};
 
 // The deck: which sheet lies on top, and going to a sheet that is under others
 const deck=$('deck'), sheets=[...deck.children];
@@ -355,25 +371,35 @@ const look=()=>{const on=stacked(),at=on?stick():0;sheets.forEach((s,i)=>{const 
 let due=0;addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(()=>{due=0;look()})},{passive:true});addEventListener('resize',look);look();
 const go=i=>scrollTo({top:home(i)-(stacked()?stick():64),behavior:calm.matches?'auto':'smooth'});
 sheets.forEach((s,i)=>s.querySelector('.tab').addEventListener('click',e=>{e.preventDefault();go(i)}));
+// A control that gets the focus while the next sheet lies over it is brought out: it is inside the window, so the browser does not scroll.
+// One frame later, so that a scroll of the browser's own comes first. Coming back to the window gives the focus again, but nothing moves then.
+const uncover=e=>{const i=sheets.findIndex(s=>s.contains(e)),next=sheets[i+1];
+  if(i>=0&&next&&stacked()&&!e.classList.contains('tab')&&next.querySelector('.tab').getBoundingClientRect().top<e.getBoundingClientRect().bottom+6)go(i)};
+let away=null;addEventListener('blur',()=>{away=document.activeElement});
+document.addEventListener('focusin',({target})=>{const again=target===away;away=null;if(!again)requestAnimationFrame(()=>uncover(target))});
 
 // The question
 const told=$('told'), guess=$('guess');
 const tell=lead=>{told.textContent='';const p=document.createElement('p'),b=document.createElement('strong');b.textContent=lead;p.append(b,' The period grows with the square root of the mass, and √4 = 2.');
   const back=document.createElement('button');back.type='button';back.className='b';back.textContent='Open the page it came from';
-  back.onclick=()=>{const s=$('return');s.classList.remove('jump');void s.offsetWidth;s.classList.add('jump');go(3)};told.append(p,back);told.hidden=false};
-$('card').onsubmit=e=>{e.preventDefault();const t=guess.value.trim().replace(',','.');if(!t){guess.placeholder='Type an answer first';guess.focus();return}
-  tell(Number(t)===2?'Yes, 2 times.':'It is 2 times the original.')};
+  back.onclick=()=>{const s=$('return');s.classList.remove('jump');void s.offsetWidth;s.classList.add('jump');s.querySelector('h3').focus({preventScroll:true});go(3)};told.append(p,back)};
+// "2", "2x", "×2", "2 times", "4/2" and "twice" all say the same.
+const isTwo=s=>{const t=s.normalize('NFKC').toLowerCase().replace(',','.').replace(/^\s*[x×*]|(x|×|t|times)\s*$/g,'').trim();
+  return /^(two|twice|doubled?|√4)$/.test(t)||t.split(/[/⁄÷:]/).map(Number).reduce((a,b)=>a/b)===2};
+$('card').onsubmit=e=>{e.preventDefault();if(!guess.value.trim()){told.textContent='Type an answer first.';guess.focus();return}
+  tell(isTwo(guess.value)?'Yes, 2 times.':'Not quite. It is 2 times the original.')};
 $('dunno').onclick=()=>tell('It is 2 times the original.');
 
 // The spring
-const T=170, A=88, mass=$('mass'), play=$('play');
+const T=170, A=88, W=680, mass=$('mass'), play=$('play');
 let t=0, last=0, run=!calm.matches, seen=false;
-const wave=k=>{let d='';for(let x=0;x<=660;x+=6)d+=(x?'L':'M')+(40+x)+' '+(268-A*Math.cos(2*Math.PI*x/(T*k))).toFixed(1);return d};
+const wave=k=>{let d='';for(let x=0;x<=W;x+=5)d+=(x?'L':'M')+(40+x)+' '+(268-A*Math.cos(2*Math.PI*x/(T*k))).toFixed(1);return d};
 $('old').setAttribute('d',wave(1));
 const place=()=>{const k=Math.sqrt(mass.value),c=Math.cos(2*Math.PI*t/(T*k)),x=330+120*c;let d='M40 77H58';const n=11,w=(x-76)/n;for(let i=0;i<n;i++)d+=`L${(58+w*(i+.25)).toFixed(1)} 62L${(58+w*(i+.75)).toFixed(1)} 92`;
   $('coil').setAttribute('d',d+`L${(x-18).toFixed(1)} 77H${x.toFixed(1)}`);$('block').setAttribute('x',x);$('dot').setAttribute('cx',40+t);$('dot').setAttribute('cy',268-A*c)};
 const set=()=>{const k=Math.sqrt(mass.value);$('now').setAttribute('d',wave(k));$('out').textContent=`× ${+mass.value}, period × ${+k.toFixed(2)}`;place()};
-const tick=now=>{if(!run||!seen){last=0;return}if(last)t=(t+(now-last)*.13)%660;last=now;place();requestAnimationFrame(tick)};
+// Starts again after whole periods, so the block goes on without a jump.
+const tick=now=>{if(!run||!seen){last=0;return}const p=T*Math.sqrt(mass.value);if(last)t=(t+(now-last)*.13)%(Math.floor(W/p)*p);last=now;place();requestAnimationFrame(tick)};
 const label=()=>play.textContent=run?'Pause':'Play';
 mass.oninput=set;play.onclick=()=>{run=!run;label();if(run)requestAnimationFrame(tick)};
 new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was&&run)requestAnimationFrame(tick)}).observe($('spring'));

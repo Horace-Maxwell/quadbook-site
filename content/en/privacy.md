@@ -14,11 +14,15 @@ Choosing a location such as iCloud Drive gives that provider the files you store
 
 ## Camera, photos and audio
 
-You choose which photos to insert or when to use the camera to scan a page. Start recording only with everyone’s permission. Microphone audio, its timeline and speech transcripts stay on the recording device. They are excluded from library transfers and backups made by Quadbook. Text copied into a note or card becomes part of the library. You can revoke access in system settings.
+You choose which photos to insert or when to use the camera to scan a page. Start recording only with everyone’s permission. Microphone audio, its timeline and speech transcripts stay on the recording device. They are excluded from library transfers and backups made by Quadbook. Text copied into a note or card becomes part of the library. Save Image adds a picture you export to your photo library and does not let Quadbook see your other photos. You can revoke access in system settings.
 
 ## Recognition and study help
 
 Text recognition, optional speech transcription and optional study hints use on-device processing. The operating system may need to download language resources. Review the results before relying on them. We do not receive your prompts, audio or handwriting, or use them to train models.
+
+## AI apps on your Mac
+
+On a Mac, Settings → AI & Command Line lets AI apps you already use, and a command line tool, read your notes and propose or make changes. It is off until you turn it on. Quadbook then answers only programs on the same Mac, and you approve each one and decide what it may do. You can hide courses from it, remove an app or turn everything off at any time. Quadbook sends nothing itself. An AI app you approve may send what it reads to its own company, and that company’s privacy policy applies.
 
 ## Search, widgets and reminders
 
@@ -26,7 +30,7 @@ System search can show titles and passages from your library. Control this in Se
 
 ## When you share
 
-Exports and archives may include personal information. Check the contents before sending them. The recipient keeps their own copy. Opening a link in a browser, using Apple services or choosing a file provider is subject to that service’s privacy policy.
+Exports and archives may include personal information. Check the contents before sending them. The recipient keeps their own copy. Search the Web opens your browser and sends the words you selected to a search engine. Opening a link in a browser, using Apple services or choosing a file provider is subject to that service’s privacy policy.
 
 ## Keeping and deleting data
 
@@ -60,11 +64,15 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ### 相机、照片与录音
 
-由你选择要插入的照片，或决定何时用相机扫描页面。请在所有人同意后再录音。音频、时间轴和转写稿保留在录音设备上，不随资料库转移，也不进入方格本创建的备份。复制到笔记或卡片的文字会保存在资料库中。你可以在系统设置中撤销权限。
+由你选择要插入的照片，或决定何时用相机扫描页面。请在所有人同意后再录音。音频、时间轴和转写稿保留在录音设备上，不随资料库转移，也不进入方格本创建的备份。复制到笔记或卡片的文字会保存在资料库中。「存储图像」只把你导出的图片存进照片图库，方格本看不到你的其他照片。你可以在系统设置中撤销权限。
 
 ### 识别与学习辅助
 
 文字识别、可选的语音转写和学习提示在设备上处理。系统可能需要下载语言资源。请核对结果后再使用。我们不会收到你的提问、音频或手写内容，也不会用它们训练模型。
+
+### Mac 上的 AI 应用
+
+在 Mac 上，可以在「设置 → AI 与命令行」里让你已经在用的 AI 应用和一个命令行工具读取笔记、提出或进行修改。这项功能默认关闭。打开后，方格本只回应同一台 Mac 上的程序，每个程序都要你批准，能做什么也由你决定。你可以随时对它隐藏某些课程、移除某个应用，或关闭整项功能。方格本自己不会发送任何内容。你批准的 AI 应用可能把读到的内容发给它自己的公司，适用那家公司的隐私政策。
 
 ### 搜索、小组件与提醒
 
@@ -72,7 +80,7 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ### 主动分享
 
-导出文件和归档可能含有个人信息。发送前请检查内容，接收方会保留自己的副本。使用浏览器打开链接、使用 Apple 的服务或选择文件服务时，适用相应服务的隐私政策。
+导出文件和归档可能含有个人信息。发送前请检查内容，接收方会保留自己的副本。「在网上搜索」会打开浏览器，把你选中的文字发给搜索引擎。使用浏览器打开链接、使用 Apple 的服务或选择文件服务时，适用相应服务的隐私政策。
 
 ### 保留与删除
 
