@@ -106,11 +106,19 @@
 			},
 			{
 				"title": "Write on the page",
-				"text": "Mark up PDFs, type equations, place pictures and edit tables. Use Apple Pencil on a compatible iPad."
+				"text": "Mark up PDFs, type equations, place pictures and edit tables where you want them on the page. With Apple Pencil on iPad, your fingers only move the page."
 			},
 			{
 				"title": "Draw it straight",
-				"text": "Drag out a line, an arrow, a box, a circle or a pair of axes. Lay a ruler at the angle you need and draw along its edge. Join two shapes with a line that follows when they move."
+				"text": "Hold the pencil still at the end of a line, a circle or a box and it becomes a clean shape. Lay a ruler at the angle you need and draw along its edge. Join two shapes with a line that follows when they move."
+			},
+			{
+				"title": "Make a pen your own",
+				"text": "Set how it answers to pressure, tilt and speed, its nib, grain and opacity. Try it on a pad, keep it with your pens or share it as a file."
+			},
+			{
+				"title": "120 figures to start from",
+				"text": "Search functions, calculus, geometry, statistics, physics, surfaces and linear algebra, tap one and put it in your notes."
 			},
 			{
 				"title": "Look before you jump",

@@ -32,7 +32,7 @@ Keep the app open if it shows an unsaved edit. In Files or Finder, check the acc
 
 ## Recover an earlier page
 
-Check Trash first. In an open notebook or PDF choose Snapshots from the document menu. Compare the current page numbers with the saved order. Restore Only Page Order keeps your latest notes and any new pages. You can also restore a separate copy of one page or the entire document. Local snapshots stay on this device. Keep independent backups of important work.
+Check Trash first. In an open notebook or PDF choose Version History from the document menu (Snapshots in version 1.0). Compare the current page numbers with the saved order. Restore Only Page Order keeps your latest notes and any new pages. You can also restore a separate copy of one page or the entire document. Local snapshots stay on this device. Keep independent backups of important work.
 
 ## Record and transcribe
 
@@ -44,7 +44,7 @@ Export PowerPoint or Keynote slides as a PDF. Import the PDF, then preview ruled
 
 ## Import a course
 
-Choose Import Course in the library, or Import Folder or Zip in Storage & Data. Pick a downloaded folder or ZIP outside your library. Open Skipped Items and Check Conversion before saving. Open Linked Pages to verify the destination of a Markdown or wiki link. Unresolved links stay as text. Single-frame pictures already in a note appear once. Anki decks start fresh. Import each deck separately if you need review history. Keep your source folder until you have checked the result.
+Choose Import Folder in the library, or Import Folder or Zip in Storage & Data. Pick a downloaded folder or ZIP outside your library. Open Skipped Items and Check Conversion before saving. Open Linked Pages to verify the destination of a Markdown or wiki link. Unresolved links stay as text. Single-frame pictures already in a note appear once. Anki decks start fresh. Import each deck separately if you need review history. Keep your source folder until you have checked the result.
 
 ## Bring in other material
 
@@ -106,7 +106,7 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ### 找回之前的页面
 
-先检查废纸篓。打开笔记本或 PDF，在文档菜单选择「快照」。先对照当前页码与旧排列，「只恢复页序」会保留最新笔记和新增页面。也可以将单页或整本恢复为副本。快照只存在当前设备上，重要内容请保留独立备份。
+先检查废纸篓。打开笔记本或 PDF，在文档菜单选择「版本历史」（1.0 里叫「快照」）。先对照当前页码与旧排列，「只恢复页序」会保留最新笔记和新增页面。也可以将单页或整本恢复为副本。快照只存在当前设备上，重要内容请保留独立备份。
 
 ### 录音与转写
 
@@ -118,7 +118,7 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ### 整门课程迁入
 
-在资料库选择「导入课程」，或在「存储与数据」里选择「导入文件夹或 ZIP」。选取资料库外已下载的文件夹或 ZIP。保存前查看跳过的项目，核对转换结果。在「已链接的页面」里检查 Markdown 或双括号链接的去向。找不到唯一目标时会保留原文。已嵌入笔记的单帧图片不会单独添加。Anki 卡片会从头开始复习，想保留复习记录请逐个导入卡组。检查迁入结果前，请保留原文件夹。
+在资料库选择「导入文件夹」，或在「存储与数据」里选择「导入文件夹或 ZIP」。选取资料库外已下载的文件夹或 ZIP。保存前查看跳过的项目，核对转换结果。在「已链接的页面」里检查 Markdown 或双括号链接的去向。找不到唯一目标时会保留原文。已嵌入笔记的单帧图片不会单独添加。Anki 卡片会从头开始复习，想保留复习记录请逐个导入卡组。检查迁入结果前，请保留原文件夹。
 
 ### 迁入其他资料
 

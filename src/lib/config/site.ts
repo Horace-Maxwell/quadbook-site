@@ -36,7 +36,7 @@ export const SITE = {
 		"/assets/phone/01-solution.jpg",
 		"/assets/phone/05-result.jpg",
 		"/assets/phone/03-tangent.jpg",
-		"/assets/phone/02-reading.jpg",
+		"/assets/phone/02-handout.jpg",
 		"/assets/phone/06-story.jpg",
 	],
 };
