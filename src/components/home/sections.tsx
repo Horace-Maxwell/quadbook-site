@@ -279,6 +279,59 @@ export const Questions = ({
 	</section>
 );
 
+/** A letter to the maker, ready to be written in the reader's own mail app. */
+function letter(subject: string, body = "") {
+	const parts = [`subject=${encodeURIComponent(subject)}`];
+	if (body) parts.push(`body=${encodeURIComponent(body)}`);
+	return `mailto:${SITE.supportEmail}?${parts.join("&")}`;
+}
+
+const day = new Intl.DateTimeFormat("en-US", {
+	month: "long",
+	day: "numeric",
+	year: "numeric",
+	timeZone: "UTC",
+});
+
+export const Talk = ({ copy }: { copy: HomeCopy["talk"] }) => (
+	<section className="wrap talk" id="feedback">
+		<div>
+			<h2>{copy.title}</h2>
+			<p className="lead">{copy.lead}</p>
+			<div className="acts">
+				<a className="get" href={letter(copy.ideaSubject)}>
+					{copy.idea}
+				</a>
+				<a
+					className="more"
+					href={letter(copy.problemSubject, copy.problemBody)}
+				>
+					{copy.problem}
+				</a>
+			</div>
+			<p className="cap">
+				<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+				<br />
+				{copy.privacy}
+				<br />
+				<a href={`${SITE.appStoreUrl}?action=write-review`}>{copy.review}</a>
+			</p>
+		</div>
+		<div className="log">
+			<h3>{copy.changes}</h3>
+			<ol>
+				{copy.versions.map(({ version, date, text }) => (
+					<li key={version}>
+						<strong>{version}</strong>
+						<time dateTime={date}>{day.format(new Date(date))}</time>
+						<p>{text}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+);
+
 export const End = ({ copy, get }: { copy: HomeCopy["end"]; get: string }) => (
 	<section className="wrap end">
 		<img src={asset(SITE.logo)} width={96} height={96} alt="" />

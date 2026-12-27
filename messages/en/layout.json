@@ -7,13 +7,15 @@
 			"soon": "iPad and iPhone"
 		},
 		"features": "Features",
-		"faq": "Questions"
+		"faq": "Questions",
+		"feedback": "Feedback"
 	},
 	"footer": {
 		"product": "Product",
 		"privacy": "Privacy Policy",
 		"support": "Support",
 		"contact": "Contact",
+		"feedback": "Suggest a feature",
 		"rights": "© {year} {publisher}. All rights reserved.",
 		"thanks": "Special thanks to Jason Nang.",
 		"credits": "Formulas are typeset with SwiftMath (MIT License) in Latin Modern Math (GUST Font License). The review scheduler follows the published FSRS algorithm from Open Spaced Repetition. Full licence texts are in the app under Settings › About. This website is set in Newsreader and Hanken Grotesk (SIL Open Font License) and grew from app-landing by Bohdan (MIT License).",

@@ -8,6 +8,7 @@ import {
 	Privacy,
 	Questions,
 	Steps,
+	Talk,
 } from "@/components/home/sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { messages } from "@/i18n/messages";
@@ -42,6 +43,7 @@ export default async function HomePage() {
 			<Features copy={copy.features} />
 			<Privacy copy={copy.privacy} />
 			<Questions title={messages.faq.title} items={faq} />
+			<Talk copy={copy.talk} />
 			<End copy={copy.end} get={copy.hero.get} />
 		</main>
 	);

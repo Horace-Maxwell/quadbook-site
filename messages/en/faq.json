@@ -39,6 +39,10 @@
 			}
 		},
 		{
+			"question": "Can I ask for a feature?",
+			"answer": "Please do. Quadbook is still being improved and suggestions are welcome. Write to {email} and say what you were trying to do."
+		},
+		{
 			"question": "How do I get help?",
 			"answer": "Read the Support page, or email {email}. Tell us your device, system version and app version, and the steps that led to the problem."
 		}

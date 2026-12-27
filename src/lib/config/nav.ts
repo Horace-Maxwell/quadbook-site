@@ -4,6 +4,8 @@ export const NAV_LINKS = [
 	{ id: "screens", href: "/#screens" },
 	{ id: "features", href: "/#features" },
 	{ id: "faq", href: "/#faq" },
+	// The app opens this address too (Settings › Feedback): never move it.
+	{ id: "feedback", href: "/#feedback" },
 ] as const;
 
 export const LEGAL_PATHS = {
