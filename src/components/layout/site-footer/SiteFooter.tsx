@@ -39,6 +39,9 @@ export function SiteFooter() {
 								</li>
 							))}
 							<li>
+								<Link href="/#feedback">{footer.feedback}</Link>
+							</li>
+							<li>
 								<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
 							</li>
 						</ul>

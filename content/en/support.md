@@ -2,6 +2,8 @@ Start with your own page or try the sample course in Settings → About. Sample 
 
 Email: [support@quadbook.app](mailto:support@quadbook.app)
 
+Suggestions are welcome too. Quadbook is still being improved: tell us what is missing or what gets in your way.
+
 ## Read, write and return
 
 Create a notebook from the library, or import a PDF to write on its pages. On iPad you can keep the book and your notes side by side. On iPhone, tap Reading View to fit text, handwriting and diagrams to the screen. Use the source link on a review card to revisit its original page.

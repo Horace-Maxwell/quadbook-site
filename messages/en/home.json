@@ -140,6 +140,35 @@
 		],
 		"link": "Read the privacy policy"
 	},
+	"talk": {
+		"title": "Tell me what is missing.",
+		"lead": "Quadbook is new, and I am still improving it. If something gets in your way, or your old app does one thing better, write to me. I am open to suggestions.",
+		"idea": "Suggest a feature",
+		"ideaSubject": "Quadbook: a suggestion",
+		"problem": "Report a problem",
+		"problemSubject": "Quadbook: a problem",
+		"problemBody": "Device:\nSystem version:\nQuadbook version:\n\nWhat I did:\n\nWhat happened:\n",
+		"review": "Write a review on the App Store",
+		"privacy": "Please leave out personal notes, recordings and passwords.",
+		"changes": "What has changed so far",
+		"versions": [
+			{
+				"version": "1.0.2",
+				"date": "2026-12-24",
+				"text": "Making a new tag on iPad no longer freezes the app."
+			},
+			{
+				"version": "1.0.1",
+				"date": "2026-12-22",
+				"text": "Writing with Apple Pencil no longer makes the app quit, and neither do lists and menus on iOS 18."
+			},
+			{
+				"version": "1.0",
+				"date": "2026-12-21",
+				"text": "First version, for iPhone and iPad."
+			}
+		]
+	},
 	"end": {
 		"title": "Start your next chapter in Quadbook.",
 		"needs": {
