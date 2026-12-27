@@ -169,6 +169,11 @@
 		"changes": "What has changed so far",
 		"versions": [
 			{
+				"version": "1.1",
+				"date": "2026-12-27",
+				"text": "Pictures, formulas and tables go where you put them on the page. A line you hold becomes a clean shape, pens can be made your own, and the ink stays closer to Apple Pencil."
+			},
+			{
 				"version": "1.0.2",
 				"date": "2026-12-24",
 				"text": "Making a new tag on iPad no longer freezes the app."

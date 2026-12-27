@@ -26,7 +26,7 @@ export const SITE = {
 	// A count of 0 hides the rating everywhere, structured data included. Never fill this by hand.
 	rating: { score: 0, count: 0 },
 	ageRating: "4+",
-	version: "1.0.1",
+	version: "1.1",
 	minimumOS: "18",
 	minimumMac: "26",
 	releaseDate: "",
