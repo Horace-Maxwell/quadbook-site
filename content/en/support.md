@@ -2,8 +2,6 @@ Start with your own page or try the sample course in Settings → About. Sample 
 
 Email: [support@quadbook.app](mailto:support@quadbook.app)
 
-Suggestions are welcome too. Quadbook is still being improved: tell us what is missing or what gets in your way.
-
 ## Read, write and return
 
 Create a notebook from the library, or import a PDF to write on its pages. On iPad you can keep the book and your notes side by side. On iPhone, tap Reading View to fit text, handwriting and diagrams to the screen. Use the source link on a review card to revisit its original page.
@@ -63,6 +61,10 @@ Export a PDF to keep study tape closed. A page with a closed strip becomes a pic
 ## Take a notebook with you
 
 Choose Export → Markdown. Review the text, the pictures and any references to missing images. Save the complete folder together. Uncropped pictures can carry location data. A covered page is saved as a picture. Check what is visible before sharing. To keep editable models, links and practice history, use a verified backup instead. Lecture audio stays on this device.
+
+## Suggest a feature
+
+Quadbook is new and still being improved. Tell us what is missing or gets in your way: open Settings → Feedback, or write to the address below. A letter opens in your own mail app, and nothing from your notes is added to it.
 
 ## Get help
 
@@ -137,6 +139,10 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 ### 把笔记带走
 
 选择「导出 → Markdown」，检查原文、图片和缺失的图片链接，然后一起保存整个文件夹。未裁切的图片可能带有位置信息。保留遮挡的页面会转成图片，分享前请检查可见内容。要保留可编辑的模型、链接和复习记录，请使用已核验的备份。课堂录音留在本机。
+
+### 提建议
+
+方格本刚上架不久，还在不停改进。哪里不顺手、还缺什么，请告诉我们：打开「设置 → 反馈」，或写信到下面的地址。信在你自己的邮件应用里打开，不会附带笔记里的任何内容。
 
 ### 联系支持
 

@@ -18,11 +18,11 @@ You choose which photos to insert or when to use the camera to scan a page. Star
 
 ## Recognition and study help
 
-Text recognition, optional speech transcription and optional study hints use on-device processing. The operating system may need to download language resources. Review the results before relying on them. We do not receive your prompts, audio or handwriting, or use them to train models.
+Text recognition, optional speech transcription and optional study hints use on-device processing. The operating system may need to download language resources. Review the results before relying on them. So that search finds handwriting, pictures and scanned pages, Quadbook reads them on this device while it has nothing else to do. The words are kept on this device, outside your library and its system backup. Turn this off in Settings → Storage & Data to delete them. We do not receive your prompts, audio or handwriting, or use them to train models.
 
 ## AI apps on your Mac
 
-On a Mac, Settings → AI & Command Line lets AI apps you already use, and a command line tool, read your notes and propose or make changes. It is off until you turn it on. Quadbook then answers only programs on the same Mac, and you approve each one and decide what it may do. You can hide courses from it, remove an app or turn everything off at any time. Quadbook sends nothing itself. An AI app you approve may send what it reads to its own company, and that company’s privacy policy applies.
+On a Mac, Settings → AI & Command Line lets AI apps you already use, and a command line tool, read your notes and propose or make changes. It is off until you turn it on. Quadbook then answers only programs on the same Mac, and you approve each one and decide what it may do. You can hide courses from it, remove an app or turn everything off at any time. Quadbook sends nothing to them by itself. An AI app you approve may send what it reads to its own company, and that company’s privacy policy applies.
 
 ## Search, widgets and reminders
 
@@ -68,11 +68,11 @@ Horace Dong · [support@quadbook.app](mailto:support@quadbook.app)
 
 ### 识别与学习辅助
 
-文字识别、可选的语音转写和学习提示在设备上处理。系统可能需要下载语言资源。请核对结果后再使用。我们不会收到你的提问、音频或手写内容，也不会用它们训练模型。
+文字识别、可选的语音转写和学习提示在设备上处理。系统可能需要下载语言资源。请核对结果后再使用。为了让搜索找得到手写、图片和扫描页里的字，方格本会在设备空闲时于本机读取它们。读到的字只保存在这台设备上，在资料库之外，也不进系统备份。在「设置 → 存储与数据」里关掉这一项，就会删除它们。我们不会收到你的提问、音频或手写内容，也不会用它们训练模型。
 
 ### Mac 上的 AI 应用
 
-在 Mac 上，可以在「设置 → AI 与命令行」里让你已经在用的 AI 应用和一个命令行工具读取笔记、提出或进行修改。这项功能默认关闭。打开后，方格本只回应同一台 Mac 上的程序，每个程序都要你批准，能做什么也由你决定。你可以随时对它隐藏某些课程、移除某个应用，或关闭整项功能。方格本自己不会发送任何内容。你批准的 AI 应用可能把读到的内容发给它自己的公司，适用那家公司的隐私政策。
+在 Mac 上，可以在「设置 → AI 与命令行」里让你已经在用的 AI 应用和一个命令行工具读取笔记、提出或进行修改。这项功能默认关闭。打开后，方格本只回应同一台 Mac 上的程序，每个程序都要你批准，能做什么也由你决定。你可以随时对它隐藏某些课程、移除某个应用，或关闭整项功能。方格本自己不会主动发给它们任何内容。你批准的 AI 应用可能把读到的内容发给它自己的公司，适用那家公司的隐私政策。
 
 ### 搜索、小组件与提醒
 
